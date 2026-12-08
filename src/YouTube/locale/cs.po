@@ -514,3 +514,6 @@ msgstr "Nastavení YouTube"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube začíná. Počkejte prosím..."
+
+msgid "Upcoming live broadcast"
+msgstr "Plánované živé vysílání"

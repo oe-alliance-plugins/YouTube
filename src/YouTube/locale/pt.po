@@ -522,3 +522,6 @@ msgstr "Definição do YouTube"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube a iniciar. Por favor aguarde..."
+
+msgid "Upcoming live broadcast"
+msgstr "Transmissão ao vivo agendada"

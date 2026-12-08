@@ -515,3 +515,6 @@ msgstr "YouTube iestatījumi"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube startējas. Lūdzu uzgaidiet..."
+
+msgid "Upcoming live broadcast"
+msgstr "Plānota tiešraide"

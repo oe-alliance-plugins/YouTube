@@ -512,3 +512,6 @@ msgstr "YouTube asetukset"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube käynnistyy. Odota..."
+
+msgid "Upcoming live broadcast"
+msgstr "Tuleva suora lähetys"

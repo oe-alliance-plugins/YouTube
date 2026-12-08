@@ -517,3 +517,6 @@ msgstr "Pengaturan YouTube"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube sedang mulai. Silakan tunggu..."
+
+msgid "Upcoming live broadcast"
+msgstr "Siaran langsung terjadwal"

@@ -505,3 +505,6 @@ msgstr "YouTube instellingen"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube is aan het starten. Even wachten..."
+
+msgid "Upcoming live broadcast"
+msgstr "Geplande live-uitzending"

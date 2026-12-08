@@ -484,3 +484,6 @@ msgstr ""
 
 msgid "YouTube starting. Please wait..."
 msgstr ""
+
+msgid "Upcoming live broadcast"
+msgstr ""

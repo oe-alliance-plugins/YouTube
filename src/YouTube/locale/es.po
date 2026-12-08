@@ -515,3 +515,6 @@ msgstr "Configuración YouTube"
 
 msgid "YouTube starting. Please wait..."
 msgstr "Iniciando YouTube, Por favor espere..."
+
+msgid "Upcoming live broadcast"
+msgstr "Emisión en directo programada"

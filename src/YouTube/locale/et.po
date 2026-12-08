@@ -515,3 +515,6 @@ msgstr "YouTube seadistamine"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube käivitub. Oota..."
+
+msgid "Upcoming live broadcast"
+msgstr "Tulev otseülekanne"

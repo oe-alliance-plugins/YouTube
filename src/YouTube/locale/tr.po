@@ -520,3 +520,6 @@ msgstr "YouTube kurulumu"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube başlıyor. Lütfen bekleyin ..."
+
+msgid "Upcoming live broadcast"
+msgstr "Planlanmış canlı yayın"

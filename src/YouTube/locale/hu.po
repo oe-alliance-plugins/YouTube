@@ -515,3 +515,6 @@ msgstr "YouTube beállítás"
 
 msgid "YouTube starting. Please wait..."
 msgstr "A YouTube elindult. Kérem, várjon..."
+
+msgid "Upcoming live broadcast"
+msgstr "Ütemezett élő közvetítés"

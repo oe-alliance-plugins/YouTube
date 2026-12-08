@@ -516,3 +516,6 @@ msgstr "Налаштування YouTube"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube запускається. Зачекайте..."
+
+msgid "Upcoming live broadcast"
+msgstr "Запланована трансляція"
