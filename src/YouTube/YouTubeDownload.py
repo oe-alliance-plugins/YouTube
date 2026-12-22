@@ -1,6 +1,7 @@
 from __future__ import print_function
 
 import os
+import re
 import sys
 
 from enigma import eTimer
@@ -8,7 +9,7 @@ from Components.ActionMap import ActionMap
 from Components.FileList import FileList
 from Components.Sources.List import List
 from Components.Sources.StaticText import StaticText
-from Components.Task import Task, Job, job_manager
+from Components.Task import Job, ReturncodePostcondition, Task, job_manager
 from Screens.Screen import Screen
 from Tools.Downloader import downloadWithProgress
 
@@ -96,6 +97,8 @@ class DownloadTask(Task):
 		self.totalSize = 0
 		self.download = None
 		self.task_finished = False
+		self.aborted = False
+		self.postconditions.append(ReturncodePostcondition())  # else a failed download counts as finished
 
 	def run(self, callback):
 		self.callback = callback
@@ -109,18 +112,20 @@ class DownloadTask(Task):
 		if self.download is None:  # not started yet
 			Task.abort(self, *args)
 			return
+		self.aborted = True
 		try:
 			self.download.stop()
 		except Exception as e:
 			print('[YouTubeDownload] Error stop download', e)
 		self.removePartialFile()
-		self.finishTask(1)
+		self.finishTask(0)
 
 	def finishTask(self, returncode):
 		""" The job goes on once: after abort the errback comes too """
 		if not self.task_finished:
 			self.task_finished = True
-			Task.processFinished(self, returncode)
+			# no error message when the user stopped it
+			Task.processFinished(self, 0 if self.aborted else returncode)
 
 	def downloadProgress(self, currentbytes, totalbytes):
 		if totalbytes > 0:
@@ -129,11 +134,27 @@ class DownloadTask(Task):
 
 	def removePartialFile(self):
 		""" A broken audio file must not be merged with the video later """
+		names = [self.outputfile]
+		if not self.outputfile.endswith('.m4a'):
+			names.append(self.metaFile(self.merge_format))
+		for name in names:
+			try:
+				if os.path.exists(name):
+					os.remove(name)
+			except OSError as e:
+				print('[YouTubeDownload] Error delete partial file', e)
+
+	def metaFile(self, merge_format):
+		if merge_format:
+			return '%s.%s.meta' % (self.outputfile[:-11], merge_format)
+		return '%s.meta' % self.outputfile
+
+	def keepUnmerged(self):
+		""" The title and description belong to the video file then """
 		try:
-			if os.path.exists(self.outputfile):
-				os.remove(self.outputfile)
+			os.rename(self.metaFile(self.merge_format), self.metaFile(None))
 		except OSError as e:
-			print('[YouTubeDownload] Error delete partial file', e)
+			print('[YouTubeDownload] Error rename meta file', e)
 
 	def downloadFinished(self, result):
 		self.finishTask(0)
@@ -142,6 +163,7 @@ class DownloadTask(Task):
 		audio = '%s.m4a' % self.outputfile[:-11]
 		if not os.path.exists(audio):
 			print('[YouTubeDownload] No audio file, video is not merged')
+			self.keepUnmerged()
 			return
 		merged = '%s.%s' % (self.outputfile[:-11], self.merge_format)
 		if os.path.exists(merged):
@@ -169,12 +191,17 @@ class DownloadTask(Task):
 					os.remove(merged)
 			except OSError as e:
 				print('[YouTubeDownload] Error delete file', e)
+			self.keepUnmerged()
 
 	def downloadFailed(self, failure_instance=None, error_message=''):
 		print('[YouTubeDownload] Video download failed')
 		if error_message == '' and failure_instance is not None:
-			error_message = failure_instance.getErrorMessage()
-			print('[YouTubeDownload] error', str(error_message))
+			# a Failure, an exception or a text, depending on the image
+			if hasattr(failure_instance, 'getErrorMessage'):
+				failure_instance = failure_instance.getErrorMessage()
+			error_message = str(failure_instance)
+			print('[YouTubeDownload] error', error_message)
+		self.log = [error_message]  # shown by ReturncodePostcondition
 		self.removePartialFile()
 		self.finishTask(1)
 
@@ -206,36 +233,17 @@ DOWNLOAD_LIST_SKIN = """<screen position="center,center" size="720*f,370*f">
 		</screen>"""
 
 
+def png_skin(skin, factor):
+	""" The same screen with pixel sizes and png buttons """
+	skin = re.sub(r'(\d+)\*f', lambda m: str(int(int(m.group(1)) * factor)), skin)
+	return skin.replace('.svg', '.png').replace('"blend"', '"on"')
+
+
 class YouTubeDownloadList(Screen):
 	if screenwidth == 'svg':
 		skin = svg_skin(DOWNLOAD_LIST_SKIN)
-	elif screenwidth == 1920:
-		skin = """<screen position="center,center" size="945,555">
-				<widget source="list" render="Listbox" position="center,45" size="900,405" \
-					scrollbarMode="showOnDemand" >
-					<convert type="TemplatedMultiContent" >
-						{"template": [
-							MultiContentEntryText(pos=(15,1), size=(465,33), \
-								font=0, flags=RT_HALIGN_LEFT, text=1), # Title
-							MultiContentEntryText(pos=(345,1), size=(225,33), \
-								font=0, flags=RT_HALIGN_RIGHT, text=2), # State
-							MultiContentEntryProgress(pos=(585,6), size=(150,33), \
-								percent=-3), # Progress
-							MultiContentEntryText(pos=(750,1), size=(120,33), \
-								font=0, flags=RT_HALIGN_LEFT, text=4), # Percentage
-							],
-						"fonts": [gFont("Regular",30)],
-						"itemHeight": 45}
-					</convert>
-				</widget>
-				<ePixmap position="center,484" size="210,60" pixmap="skin_default/buttons/red.png" \
-					transparent="1" alphatest="on" scale="1" />
-				<widget source="key_red" render="Label" position="center,485" zPosition="2" \
-					size="210,60" valign="center" halign="center" font="Regular;33" transparent="1" />
-				</screen>"""
 	else:
-		# the same screen with pixel sizes and png buttons
-		skin = DOWNLOAD_LIST_SKIN.replace('*f', '').replace('.svg', '.png').replace('"blend"', '"on"')
+		skin = png_skin(DOWNLOAD_LIST_SKIN, 1.5 if screenwidth == 1920 else 1)
 
 	def __init__(self, session):
 		Screen.__init__(self, session)

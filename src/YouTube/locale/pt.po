@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Youtube plugin for Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 16:27+0100\n"
+"POT-Creation-Date: 2026-12-22 16:53+0100\n"
 "PO-Revision-Date: 2018-11-19 00:44+0000\n"
 "Last-Translator: nunigaia\n"
 "Language-Team: BH Team\n"
@@ -488,6 +488,9 @@ msgid "There was an error!"
 msgstr "Houve um erro!"
 
 msgid "This live stream is already in the bouquet."
+msgstr ""
+
+msgid "This video is only available as a stream and cannot be downloaded."
 msgstr ""
 
 msgid "Title"

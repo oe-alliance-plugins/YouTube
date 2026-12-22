@@ -417,3 +417,24 @@ def test_key_file():
 	keys = read_key_file(['# comment', 'API_KEY = "abc" # own key', "YOUTUBE_API_CLIENT_ID='id1'",
 		'MY_API_KEY_OLD=x', 'CLIENT_SECRET=', 'no line'])
 	assert keys == {'API_KEY': 'abc', 'CLIENT_ID': 'id1'}
+
+
+def test_broken_connection_is_a_runtime_error(ytdl, monkeypatch):
+	""" The other player clients are asked after a RuntimeError only """
+	def urlopen(url, timeout):
+		raise OSError(104, 'Connection reset by peer')
+	monkeypatch.setattr(video_url, 'compat_urlopen', urlopen)
+	with pytest.raises(RuntimeError, match='reset by peer'):
+		ytdl._download_webpage('https://x/')
+
+
+def test_token_renewal_is_tried_again(monkeypatch):
+	from YouTube import YouTubeApi as api_module
+	answers = [('first', 'Bearer', 0), (None, None, 3600), ('second', 'Bearer', 3600)]
+	monkeypatch.setattr(api_module, 'OAuth', lambda: type('O', (), {'get_access_token': lambda self, token: answers.pop(0)})())
+	api = api_module.YouTubeApi('refresh')
+	assert api.get_yt_auth() == 'Bearer first'  # expired, but no answer
+	assert api.is_auth()
+	assert api.get_yt_auth() == 'Bearer second'
+	assert api.get_yt_auth() == 'Bearer second'
+	assert not answers

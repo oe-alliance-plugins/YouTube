@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Youtube plugin greek translation\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 16:27+0100\n"
+"POT-Creation-Date: 2026-12-22 16:53+0100\n"
 "PO-Revision-Date: 2019-11-19 01:16+0200\n"
 "Last-Translator: MCelliot_g <mcelliot_g@hotmail.com>\n"
 "Language-Team: MCelliot_g <mcelliot_g@hotmail.com>\n"
@@ -470,6 +470,9 @@ msgid "There was an error!"
 msgstr "Υπήρξε κάποιο σφάλμα!"
 
 msgid "This live stream is already in the bouquet."
+msgstr ""
+
+msgid "This video is only available as a stream and cannot be downloaded."
 msgstr ""
 
 msgid "Title"

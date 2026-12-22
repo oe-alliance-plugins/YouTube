@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: enigma2.plugins.mytube\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 16:27+0100\n"
+"POT-Creation-Date: 2026-12-22 16:53+0100\n"
 "PO-Revision-Date: 2018-11-18 12:37+0200\n"
 "Last-Translator: rimas\n"
 "Language-Team: \n"
@@ -481,6 +481,9 @@ msgid "There was an error!"
 msgstr "Toimus viga!"
 
 msgid "This live stream is already in the bouquet."
+msgstr ""
+
+msgid "This video is only available as a stream and cannot be downloaded."
 msgstr ""
 
 msgid "Title"

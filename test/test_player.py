@@ -49,6 +49,7 @@ class Session:
 		self.position = [1, 0]
 		self.seeks = []
 		self.dialog = None
+		self.length = [1, 0]
 
 	def getCurrentService(self):
 		return self
@@ -64,6 +65,9 @@ class Session:
 
 	def getPlayPosition(self):
 		return self.position
+
+	def getLength(self):
+		return self.length
 
 	def seekTo(self, position):
 		self.seeks.append(position)
@@ -120,7 +124,7 @@ def player():
 		'MoviePlayer': MoviePlayer, 'eTimer': Timer, 'eServiceReference': Reference, 'iPlayableService': Events,
 		'ServiceEventTracker': lambda screen, eventmap: events.update(eventmap), 'InfoBar': type('I', (), {'instance': None}),
 		'config': Config, 'SUBURI': SUBURI, '_': lambda text: text, 'ChoiceBox': None, 'MessageBox': None,
-		'iServiceInformation': type('S', (), {'sUser': 100}), 'load_positions': list}
+		'RESUME_START': 10 * SECOND, 'RESUME_END': 30 * SECOND, 'iServiceInformation': type('S', (), {'sUser': 100}), 'load_positions': list}
 	exec(compile(tree, UI, 'exec'), names)
 
 	def open_player(url, saved=None, gst=None, **kwargs):
@@ -229,6 +233,43 @@ def test_audio_track_not_changed(player):
 	assert not p.restartTimer.active
 	p.audioSelected(('Open Audio options', None))
 	assert p.receiver_audio == 1
+
+
+def test_audio_track_after_the_fallback(player):
+	""" The choice was open while a lower quality without DASH started """
+	p = player('video', audio_tracks=TRACKS)
+	p.audioSelected(TRACKS[1])
+	assert not p.restartTimer.active
+
+
+@pytest.mark.parametrize('position,length,ended,expected', (
+	(300, 600, False, [300]),
+	(300, 600, True, [300]),  # the connection broke
+	(590, 600, False, []),
+	(600, 600, True, []),
+	(0, 600, True, []),  # some players are at 0 after the end
+	(300, 0, False, [300]),
+	(300, 0, True, []),  # length not known: most likely the end
+	(5, 600, False, [60]),  # stopped before the old position was used
+))
+def test_save_position(player, position, length, ended, expected):
+	saved = []
+	p = player('1080', saved=saved)
+	p.seekPosition = 60 * SECOND
+	p.session.position = [0, position * SECOND]
+	p.session.length = [0, length * SECOND]
+	p.savePosition('quit', ended)
+	assert saved[1:] == [seconds * SECOND for seconds in expected]
+
+
+@pytest.mark.parametrize('gst,seeks', ((0, []), (10041, [20 * SECOND])))
+def test_skip_segment(player, gst, seeks):
+	""" Only with a player which can seek in DASH """
+	p = player('video' + SUBURI + 'en', gst=gst)
+	p.session.position = [0, 10 * SECOND]
+	p.skip_segments = [(5, 20)]
+	p.skipTimerCheck()
+	assert p.session.seeks == seeks
 
 
 @pytest.mark.parametrize('url,tracks', (('video', TRACKS), ('video' + SUBURI + 'en', [])))

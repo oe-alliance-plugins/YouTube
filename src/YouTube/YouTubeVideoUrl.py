@@ -17,7 +17,6 @@ from .compat import compat_basestring
 from .compat import compat_parse_qs
 from .compat import compat_Request
 from .compat import compat_urlopen
-from .compat import compat_URLError
 from .compat import SUBURI
 from .jsinterp import JSInterpreter
 from .YouTubeLog import log as print
@@ -124,14 +123,13 @@ class YouTubeVideoUrl():
 
 		try:
 			urlh = compat_urlopen(url, timeout=5)
-		except compat_URLError as e:  # pragma: no cover
-			raise RuntimeError(e.reason)
-
-		try:
-			content_type = urlh.headers.get('Content-Type', '')
-			webpage_bytes = urlh.read()
-		finally:
-			urlh.close()
+			try:
+				content_type = urlh.headers.get('Content-Type', '')
+				webpage_bytes = urlh.read()
+			finally:
+				urlh.close()
+		except Exception as e:  # also a connection which breaks: the next client may answer
+			raise RuntimeError(str(getattr(e, 'reason', None) or e) or 'Webpage not found!')
 		encoding = self._guess_encoding_from_content(content_type, webpage_bytes)
 
 		try:

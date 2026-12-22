@@ -28,9 +28,16 @@ class YouTubeApi(object):
 			self.renew_access_token()
 
 	def renew_access_token(self):
-		self.access_token, self.token_type, expires_in = OAuth().get_access_token(self.refresh_token)
-		add_secret(self.access_token)
+		""" True with a new token. Without an answer the old one stays, so the
+		next request tries it again. """
+		access_token, token_type, expires_in = OAuth().get_access_token(self.refresh_token)
+		if not access_token:
+			return False
+		add_secret(access_token)
+		self.access_token = access_token
+		self.token_type = token_type
 		self.expires_at = time() + expires_in - 60
+		return True
 
 	def is_auth(self):
 		return bool(self.access_token)
@@ -84,8 +91,7 @@ class YouTubeApi(object):
 			print('[YouTubeApi] Error in get response', e)
 		if status_code == 401 and self.access_token and renew:
 			print('[YouTubeApi] Unauthorized get response, try get new access token')
-			self.renew_access_token()
-			if self.access_token:
+			if self.renew_access_token():
 				return self.try_response(build, False)
 		return data, status_code
 

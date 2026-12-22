@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Taapat/Rob\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 16:27+0100\n"
+"POT-Creation-Date: 2026-12-22 16:53+0100\n"
 "PO-Revision-Date: 2019-09-16 14:28+0200\n"
 "Last-Translator: Frenske <voorzitter@openpli.org>\n"
 "Language-Team: LL@li.org\n"
@@ -476,6 +476,9 @@ msgid "There was an error!"
 msgstr "Er is een fout opgetreden!"
 
 msgid "This live stream is already in the bouquet."
+msgstr ""
+
+msgid "This video is only available as a stream and cannot be downloaded."
 msgstr ""
 
 msgid "Title"

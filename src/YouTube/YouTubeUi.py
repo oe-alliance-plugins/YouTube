@@ -4,6 +4,7 @@ from __future__ import print_function
 
 import io
 import os
+import shutil
 import sys
 import tempfile
 from ast import literal_eval
@@ -51,7 +52,9 @@ STREAMLINKSRV = '/usr/sbin/streamlinksrv'
 BOUQUET_FILE = 'userbouquet.youtube.tv'
 YT_TITLE = _('What do you want to do?')
 RESUME_POSITIONS = 10  # videos with a remembered playback position
+RESUME_START = 10 * 90000  # nor this close to its start
 RESUME_END = 30 * 90000  # no resume this close to the end of a video
+RECENT_THREADS = 8  # requests at once for the newest videos of all channels
 
 # Errors of YouTubeVideoUrl, listed here for the translation
 EXTRACT_ERRORS = (
@@ -162,8 +165,20 @@ def temp_dir():
 	return _temp_dir[0]
 
 
+def remove_temp_dir():
+	if _temp_dir:
+		shutil.rmtree(_temp_dir.pop(), ignore_errors=True)
+
+
 def is_temp_file(image):
 	return bool(_temp_dir) and image.startswith(_temp_dir[0] + os.sep)
+
+
+def cut_text(text, length):
+	""" The first characters; python 2 has utf-8 str, no character is cut in two """
+	if hasattr(text, 'decode'):
+		return text.decode('utf-8', 'ignore')[:length].encode('utf-8')
+	return text[:length]
 
 
 def has_serviceapp():
@@ -336,7 +351,7 @@ class YouTubePlayer(MoviePlayer):
 	def __serviceStart(self):
 		if not self.started:
 			self.started = True
-			if self.seekPosition and (SUBURI not in self.current[6] or can_seek_dash(self.service_type)):
+			if self.seekPosition and self.canSeek():
 				self.session.openWithCallback(self.messageBoxCallback, MessageBox,
 						text=_('Resume playback from the previous position?'), timeout=5)
 			if config.plugins.YouTube.sponsorBlock.value and not self.is_live:
@@ -344,6 +359,9 @@ class YouTubePlayer(MoviePlayer):
 				thread.daemon = True
 				thread.start()
 				self.skipTimer.start(1000, False)
+
+	def canSeek(self):
+		return SUBURI not in self.current[6] or can_seek_dash(self.service_type)
 
 	def __playerError(self):
 		service = self.session.nav.getCurrentService()
@@ -413,7 +431,7 @@ class YouTubePlayer(MoviePlayer):
 		""" The languages of the video; the player gets one of them only, so
 		it starts again at the same position with the other one. This needs a
 		player which can seek in DASH. """
-		if not self.audio_tracks or not can_seek_dash(self.service_type) or SUBURI not in self.current[6]:
+		if not self.audio_tracks or SUBURI not in self.current[6] or not self.canSeek():
 			MoviePlayer.audioSelection(self)
 			return
 		playing = self.current[6].split(SUBURI, 1)[1]
@@ -423,7 +441,7 @@ class YouTubePlayer(MoviePlayer):
 			list=clist, selection=urls.index(playing) if playing in urls else 0)
 
 	def audioSelected(self, answer):
-		if not answer:
+		if not answer or SUBURI not in self.current[6]:  # a lower quality without DASH since then
 			return
 		video_url, playing = self.current[6].split(SUBURI, 1)
 		if not answer[1]:
@@ -445,6 +463,8 @@ class YouTubePlayer(MoviePlayer):
 			return  # not loaded yet
 		if len(self.skipped_segments) >= len(self.skip_segments):
 			self.skipTimer.stop()  # no segments, or all of them skipped
+			return
+		if not self.canSeek():
 			return
 		service = self.session.nav.getCurrentService()
 		seek = service and service.seek()
@@ -468,22 +488,26 @@ class YouTubePlayer(MoviePlayer):
 			if seek:
 				seek.seekTo(self.seekPosition)
 
-	def savePosition(self, action):
-		""" Remember where the user stopped, not for live streams, a repeat,
-		the very start or the end of the video """
+	def savePosition(self, action, ended=False):
+		""" Remember where the user stopped, not for live streams, a repeat or
+		the end of the video. ended: the player stopped, this can also be a
+		broken connection in the middle of the video. """
 		if self.is_live or action == 'repeat':
 			return
+		position = self.getPosition()
+		if position < RESUME_START:
+			if not ended and self.seekPosition:  # stopped before it was used
+				self.keepPosition(self.seekPosition)
+			return
 		service = self.session.nav.getCurrentService()
-		seek = service and service.seek()
-		if not seek:
+		length = service.seek().getLength()
+		length = length[1] if not length[0] else 0
+		if length and length - position < RESUME_END or ended and not length:
 			return
-		position = seek.getPlayPosition()
-		length = seek.getLength()
-		if position[0] or position[1] < 10 * 90000:
-			return
-		if not length[0] and length[1] and length[1] - position[1] < RESUME_END:
-			return
-		self.lastPosition.extend((self.current[0], position[1]))
+		self.keepPosition(position)
+
+	def keepPosition(self, position):
+		self.lastPosition.extend((self.current[0], position))
 		save_positions(self.lastPosition)
 
 	def leavePlayer(self):
@@ -511,11 +535,12 @@ class YouTubePlayer(MoviePlayer):
 		print('[YouTubePlayer] End of the video at %d s' % (self.getPosition() // 90000))
 		action = config.plugins.YouTube.onMovieEof.value
 		if not self.playing:
-			if self.seekPosition:  # keep the position for the next try
-				self.lastPosition.extend((self.current[0], self.seekPosition))
-				save_positions(self.lastPosition)
+			if self.seekPosition:  # for the next try
+				self.keepPosition(self.seekPosition)
 			if action in ('quit', 'repeat'):  # it would fail again and again
 				action = 'failed'
+		else:
+			self.savePosition(action, True)
 		self.close([None, action])
 
 	def getPluginList(self):
@@ -543,6 +568,8 @@ class YouTubePlayer(MoviePlayer):
 
 
 class YouTubeMain(Screen):
+	closed = True  # a closed screen has no instance attributes left, threads ask for it
+
 	if screenwidth == 'svg':
 		skin = svg_skin("""<screen position="center,center" size="730*f,524*f">
 				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/YouTube/YouTube.svg" \
@@ -642,8 +669,8 @@ class YouTubeMain(Screen):
 						"itemHeight": 108}
 					</convert>
 				</widget>
-				<widget name="info" position="157,740" size="35,25" pixmap="skin_default/buttons/key_info.png" \
-					transparent="1" alphatest="on" />
+				<widget name="info" position="148,733" size="53,38" pixmap="skin_default/buttons/key_info.png" \
+					transparent="1" alphatest="on" scale="1" />
 				<widget name="red" position="322,722" size="210,60" pixmap="skin_default/buttons/red.png" \
 					transparent="1" alphatest="on" scale="1" />
 				<widget name="green" position="563,722" size="210,60" pixmap="skin_default/buttons/green.png" \
@@ -656,8 +683,8 @@ class YouTubeMain(Screen):
 					valign="center" halign="center" font="Regular;33" transparent="1" />
 				<widget source="key_yellow" render="Label" position="804,729" zPosition="2" size="210,45" \
 					valign="center" halign="center" font="Regular;24" transparent="1" />
-				<widget name="menu" position="1045,740" size="35,25" pixmap="skin_default/buttons/key_menu.png" \
-					transparent="1" alphatest="on" />
+				<widget name="menu" position="1034,733" size="53,38" pixmap="skin_default/buttons/key_menu.png" \
+					transparent="1" alphatest="on" scale="1" />
 				<widget name="thumbnail" position="0,0" size="150,108" /> # Thumbnail size in list
 			</screen>""" % FLAGS
 	else:
@@ -792,6 +819,7 @@ class YouTubeMain(Screen):
 		self.closed = True  # for the thumbnail downloads still running
 		for timer in (self.splitTimer, self.playTimer, self.delPicloadTimer):
 			timer.stop()
+		remove_temp_dir()
 		del self.splitTimer
 		del self.playTimer
 		del self.delPicloadTimer
@@ -922,6 +950,7 @@ class YouTubeMain(Screen):
 		if self.yts[0]['list'] == 'videolist' and self.channelVideosMenu():
 			self.cancel()
 			self.ok()
+		self.updateYellowButton()
 
 	def nextChannelVideos(self):
 		"""Yellow button: videos and Shorts > videos only > Shorts only."""
@@ -929,7 +958,6 @@ class YouTubeMain(Screen):
 			order = ['all', 'videos', 'shorts']
 			current = order.index(config.plugins.YouTube.channelVideos.value)
 			self.setChannelVideos(order[(current + 1) % len(order)])
-			self.updateYellowButton()
 
 	def updateYellowButton(self):
 		"""Show the yellow button with the current filter where it applies."""
@@ -996,9 +1024,12 @@ class YouTubeMain(Screen):
 			self.session.open(MessageBox,
 					_('There was an error in creating the entry list!\nMaybe try other feeds...'),
 					MessageBox.TYPE_INFO, timeout=8)
-			self.yts.pop(0)
+			page_before = self.yts.pop(0).get('page_before')
+			if page_before:  # the next or previous page failed
+				self.yts.insert(0, page_before)
 		else:
 			self.yts[0]['entry_list'] = entry_list
+			self.yts[0].pop('page_before', None)
 		self.setEntryList()
 
 	def setEntryList(self):
@@ -1101,18 +1132,19 @@ class YouTubeMain(Screen):
 		self.decoded_picloads = []
 
 	def updateThumbnails(self, entry_id, delete=False):
-		for idx, item in enumerate(self.yts[0].get('entry_list', [])):
-			if item[0] == entry_id and entry_id in self.thumbnails:
-				thumbnail = self.thumbnails[entry_id]
-				if thumbnail is True:
-					thumbnail = self.thumbnails['default']
-				self.yts[0]['entry_list'][idx] = item[:2] + (copy(thumbnail),) + item[3:]
-				if len(self.thumbnails) > 200 and delete:
-					del self.thumbnails[entry_id]
-				break
-		else:
+		entry_list = self.yts[0].get('entry_list', [])
+		# a playlist can have a video twice
+		found = [idx for idx, item in enumerate(entry_list) if item[0] == entry_id]
+		if not found or entry_id not in self.thumbnails:
 			return
-		self['list'].updateList(self.yts[0]['entry_list'])
+		thumbnail = self.thumbnails[entry_id]
+		if thumbnail is True:
+			thumbnail = self.thumbnails['default']
+		for idx in found:
+			entry_list[idx] = entry_list[idx][:2] + (copy(thumbnail),) + entry_list[idx][3:]
+		if len(self.thumbnails) > 200 and delete:
+			del self.thumbnails[entry_id]
+		self['list'].updateList(entry_list)
 
 	def selectNext(self):
 		if self['list'].index + 1 < self['list'].count():  # not the last entry in the list
@@ -1258,9 +1290,13 @@ class YouTubeMain(Screen):
 			return v + after
 		return ''
 
+	@staticmethod
+	def loginToken():
+		return config.plugins.YouTube.refreshToken.value if config.plugins.YouTube.login.value else ''
+
 	def createAuth(self):
 		""" API with the account token when the login is on, else without """
-		refresh_token = config.plugins.YouTube.refreshToken.value if config.plugins.YouTube.login.value else ''
+		refresh_token = self.loginToken()
 		if self.ytapi is None or refresh_token != self.api_token or (refresh_token and not self.is_auth):
 			from .YouTubeApi import YouTubeApi
 			self.ytapi = YouTubeApi(refresh_token)
@@ -1279,7 +1315,7 @@ class YouTubeMain(Screen):
 		for result in search_response.get('items', []):
 			_id = uploads_id(self._tryGet(result, lambda x: x['snippet']['resourceId']['channelId']))
 			videos.append((_id,
-				self._tryStr(result, lambda x: x['snippet']['thumbnails']['high']['url']),  # Thumbnail url
+				self._tryStr(result, lambda x: x['snippet']['thumbnails']['medium']['url']),  # Thumbnail url
 				None,
 				self._tryStr(result, lambda x: x['snippet']['title']),  # Title
 				'', '',
@@ -1331,19 +1367,41 @@ class YouTubeMain(Screen):
 	def recentSubscr(self):
 		""" The newest videos of all channels in the list before (and of the
 		subscriptions on its next pages); only the newest get their details """
-		videos = []
-		for subscription in self.yts[1]['entry_list']:
-			if subscription[0] != 'recent_subscr':
-				videos += self.videoIdFromPlaylist(subscription[0], False, True)
+		playlists = [entry[0] for entry in self.yts[1]['entry_list'] if entry[0] != 'recent_subscr']
 		if self.yts[1].get('nextPageToken'):
-			for subscription in self.getAllSubscriptions(self.yts[1]['nextPageToken']):
-				videos += self.videoIdFromPlaylist(subscription, False, True)
+			playlists += self.getAllSubscriptions(self.yts[1]['nextPageToken'])
+		videos = self.videosOfPlaylists(playlists)
 		videos = [v[1] for v in sorted(videos, reverse=True)[:int(self.search_result)]]
 		videos = self.extractVideoIdList(videos)
 		if videos:
 			videos.sort(key=lambda k: k[11], reverse=True)  # by date, live broadcasts too
 			self.yts[0]['nextPageToken'] = ''
 			self.setSearchResults(None, len(videos))
+		return videos
+
+	def videosOfPlaylists(self, playlists):
+		""" (date, video id) of all playlists, several requests at once: one
+		after the other would block the receiver for a long time """
+		videos = []
+		playlists = list(playlists)
+
+		def load():
+			while True:
+				try:
+					playlist = playlists.pop()
+				except IndexError:  # all done
+					return
+				try:
+					videos.extend(self.videoIdFromPlaylist(playlist, False, True))
+				except Exception as e:
+					print('[YouTube] Error in videos of', playlist, e)
+
+		threads = [Thread(target=load) for _number in range(min(RECENT_THREADS, len(playlists)))]
+		for thread in threads:
+			thread.daemon = True
+			thread.start()
+		for thread in threads:
+			thread.join()
 		return videos
 
 	def playlists(self, current):
@@ -1366,7 +1424,7 @@ class YouTubeMain(Screen):
 			else:
 				search_type = current[6:]
 			if 'query' not in self.yts[0]:
-				# the title is cut to 40 characters and gets the page range
+				# the title gets the page range
 				self.yts[0]['query'] = self.yts[0]['title']
 			q = self.yts[0]['query']
 		elif self.yts[0]['list'] == 'feeds':
@@ -1574,9 +1632,9 @@ class YouTubeMain(Screen):
 			page_end = page_index + self.yts[0]['page_size'] - 1
 			if page_end > total_results:
 				page_end = total_results
-			if '  (' in self.yts[0]['title']:
-				self.yts[0]['title'] = self.yts[0]['title'].rsplit('  (', 1)[0]
-			self.yts[0]['title'] = self.yts[0]['title'][:40] + _('  (%d-%d of %d)') %\
+			# the title without the page range, for the next page
+			name = self.yts[0].setdefault('name', self.yts[0]['title'])
+			self.yts[0]['title'] = cut_text(name, 40) + _('  (%d-%d of %d)') %\
 					(page_index, page_end, total_results)
 
 	def cancel(self):
@@ -1587,6 +1645,8 @@ class YouTubeMain(Screen):
 			if len(self.yts) == 1:
 				# Authentication can be changes in setup in another list,
 				# therefore always create a new main list
+				if self.loginToken() != self.api_token:  # the code was entered after the setup was closed
+					self.createAuth()
 				self.createMainList()
 			else:
 				if self.yts[0]['list'] != 'videolist':
@@ -1626,10 +1686,12 @@ class YouTubeMain(Screen):
 			if self.channelVideosMenu():
 				clist += ((_('Show: %s') % config.plugins.YouTube.channelVideos.getText(), 'cvf_menu'),)
 			if self.yts[0]['list'] == 'videolist':
-				clist += ((_('Search'), 'search'),
-						(_('Download video'), 'download'),)
 				current = self['list'].getCurrent()
-				if current and current[5] == _('Live broadcast') and os.path.exists(STREAMLINKSRV):
+				is_live = current and current[5] == _('Live broadcast')
+				clist += ((_('Search'), 'search'),)
+				if not is_live:
+					clist += ((_('Download video'), 'download'),)
+				if is_live and os.path.exists(STREAMLINKSRV):
 					clist += ((_('Add live stream to bouquet'), 'bouquet'),)
 			from .YouTubeDownload import active_downloads
 			if active_downloads():
@@ -1684,12 +1746,12 @@ class YouTubeMain(Screen):
 				clist = ((_('Search for similar'), 'similar'),
 						(_('Videos from this video channel'), 'channel_videos'),)
 			elif answer == 'similar':
-				term = self['list'].getCurrent()[3][:40]
+				term = cut_text(self['list'].getCurrent()[3], 40)
 				self.openLevel(term, 'search', item='Searchvideo', query=term)
 			elif answer == 'channel_videos':
 				current = self['list'].getCurrent()
 				if current[10]:
-					title = self.channelTitle(current) or current[3][:40]
+					title = self.channelTitle(current) or cut_text(current[3], 40)
 					self.openLevel(title, 'channel', item=current[10])
 				else:
 					msg = ERROR_WARNING
@@ -1804,12 +1866,11 @@ class YouTubeMain(Screen):
 		directory = download_dir()
 		if not os.path.exists(directory):
 			msg = _('Sorry, the download directory does not exist!\nPlease specify an existing directory in the settings.')
+		elif '/hls_playlist/' in url or '.m3u8' in url:
+			msg = _('This video is only available as a stream and cannot be downloaded.')
 		else:
 			from .YouTubeDownload import DownloadJob, safe_filename
-			if hasattr(title, 'decode'):  # python2
-				job_title = title.decode('utf-8', 'ignore')[:20].encode('utf-8')
-			else:
-				job_title = title[:20]
+			job_title = cut_text(title, 20)
 			base = os.path.join(directory, safe_filename(title, current[0]))
 			for x in ('%s.mp4', '%s.m4a', '%s_suburi.mp4', '%s.ts', '%s.mkv'):
 				if os.path.exists(x % base):
@@ -1857,14 +1918,17 @@ class YouTubeMain(Screen):
 	def usePageToken(self, page_token, page_index, last=False):
 		""" The page of the current list: the same request with the token """
 		old = self.yts.pop(0)
+		old['index'] = self['list'].index
 		level = dict((key, old[key]) for key in ('item', 'query') if key in old)
-		self.yts.insert(0, {'pageToken': page_token, 'page_index': page_index})
+		self.yts.insert(0, {'pageToken': page_token, 'page_index': page_index, 'page_before': old})
 		if last:
 			self.yts[0]['index'] = int(self.search_result) - 1
-		self.screenCallback(old.get('title', self.title), old.get('action', self.yts[1]['list']), **level)
+		self.screenCallback(old.get('name') or old.get('title', self.title), old.get('action', self.yts[1]['list']), **level)
 
 
 class YouTubeInfo(Screen):
+	closed = True  # as in YouTubeMain
+
 	if screenwidth == 'svg':
 		skin = svg_skin("""<screen position="center,center" size="730*f,424*f">
 				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/YouTube/YouTube.svg" \
@@ -1907,10 +1971,10 @@ class YouTubeInfo(Screen):
 				<widget name="views" position="45,305" size="225,30" font="Regular;24" />
 				<widget name="duration" position="45,355" size="225,30" font="Regular;24" />
 				<widget name="likes" position="45,405" size="225,30" font="Regular;24" />
-				<widget name="published" position="45,505" size="335,30" font="Regular;24" />
+				<widget name="published" position="45,455" size="335,60" font="Regular;24" />
 				<ePixmap position="442,565" size="210,60" pixmap="skin_default/buttons/red.png" \
 					transparent="1" alphatest="on" scale="1" />
-				<widget source="key_red" render="Label" position="442,563" zPosition="2" size="210,60" \
+				<widget source="key_red" render="Label" position="442,565" zPosition="2" size="210,60" \
 					valign="center" halign="center" font="Regular;33" transparent="1" />
 			</screen>"""
 	else:
@@ -1950,22 +2014,70 @@ class YouTubeInfo(Screen):
 				'infoButton': self.close,
 				'up': self['description'].pageUp,
 				'down': self['description'].pageDown}, -2)
+		self.closed = False
 		self.thumbnail_url = current[9]
 		self.onLayoutFinish.append(self.layoutFinish)
 
 	def layoutFinish(self):
 		if self.thumbnail_url:
-			image = os.path.join(temp_dir(), 'hqdefault.jpg')
-			try:
-				compat_urlretrieve(self.thumbnail_url, image)
-			except Exception as e:
-				print('[YouTube] Medium thumbnail download error', e)
-			else:
-				pixmap = LoadPixmap(image)
-				if pixmap:
-					self['pic'].instance.setScale(1)
-					self['pic'].instance.setPixmap(pixmap)
-				os.remove(image)
+			# not in the GUI thread, a slow connection would block the receiver
+			thread = Thread(target=self.downloadThumbnail, args=(
+				self.thumbnail_url, os.path.join(temp_dir(), 'info_%d.jpg' % id(self))))
+			thread.daemon = True
+			thread.start()
+
+	def downloadThumbnail(self, url, image):
+		try:
+			compat_urlretrieve(url, image)
+		except Exception as e:
+			print('[YouTube] Medium thumbnail download error', e)
+		else:
+			reactor.callFromThread(self.showThumbnail, image)
+
+	def showThumbnail(self, image):
+		if not self.closed:
+			pixmap = LoadPixmap(image)
+			if pixmap:
+				self['pic'].instance.setScale(1)
+				self['pic'].instance.setPixmap(pixmap)
+		if os.path.exists(image):
+			os.remove(image)
+
+
+class LoginWait(object):
+	""" Asks Google until the user entered the login code. It goes on when the
+	setup is closed (the code is entered on another device) and ends when the
+	code expires. """
+	running = None  # keeps the object alive without the setup
+
+	def __init__(self, on_end):
+		from .OAuth import OAuth
+		self.on_end = on_end  # function of the open setup, gets True with a token
+		self.oauth = OAuth()
+		self.url, self.user_code = self.oauth.get_user_code()
+		self.timer = eTimer()
+		self.timer.timeout.callback.append(self.check)
+
+	def start(self):
+		if LoginWait.running:  # an older code
+			LoginWait.running.timer.stop()
+		LoginWait.running = self
+		self.timer.start(self.oauth.retry_interval * 1000, True)
+
+	def check(self):
+		refresh_token, retry_interval = self.oauth.get_new_token()
+		if retry_interval:
+			self.timer.start(retry_interval * 1000, True)
+			return
+		LoginWait.running = None
+		if refresh_token:
+			print('[YouTube] Get refresh token')
+			config.plugins.YouTube.refreshToken.value = refresh_token
+			config.plugins.YouTube.refreshToken.save()
+		else:
+			print('[YouTube] Login code denied or expired')
+		if self.on_end:
+			self.on_end(bool(refresh_token))
 
 
 class YouTubeSetup(ConfigListScreen, Screen):
@@ -1981,10 +2093,10 @@ class YouTubeSetup(ConfigListScreen, Screen):
 				'cancel': self.cancel,
 				'red': self.cancel,
 				'ok': self.ok,
-				'green': self.ok}, -2)
+				'green': self.save}, -2)
 		self.mbox = None
-		self.oauth = None
-		self.splitTimer = None
+		self.login_wait = None
+		self.login_failed = False
 		self.login = config.plugins.YouTube.login.value
 		self.mergeFiles = config.plugins.YouTube.mergeFiles.value
 		ConfigListScreen.__init__(self, [], session=session)
@@ -1997,10 +2109,11 @@ class YouTubeSetup(ConfigListScreen, Screen):
 
 	def cleanup(self):
 		"""
-		The notifiers would call this closed screen on every later change.
-		A running wait for the login code goes on (the user may enter it on
-		the phone after closing the setup), it ends when the code expires.
+		The notifiers would call this closed screen on every later change,
+		LoginWait at its end.
 		"""
+		if self.login_wait:
+			self.login_wait.on_end = None
 		for element, notifier in ((config.plugins.YouTube.login, self.checkLoginStatus),
 				(config.plugins.YouTube.useDashMP4, self.setConfigList)):
 			try:
@@ -2073,15 +2186,24 @@ class YouTubeSetup(ConfigListScreen, Screen):
 		self['config'].list = self.list
 
 	def cancel(self):
-		self.login = None
+		self.login = None  # the old value coming back starts no login
 		self.keyCancel()
+
+	def cancelConfirm(self, result):
+		if not result:  # the setup stays open
+			self.login = config.plugins.YouTube.login.value
+		ConfigListScreen.cancelConfirm(self, result)
 
 	def ok(self):
 		if self['config'].getCurrent()[1] == config.plugins.YouTube.downloadDir:
 			from .YouTubeDownload import YouTubeDirBrowser
 			self.session.openWithCallback(self.downloadPath,
 				YouTubeDirBrowser, download_dir())
-		elif self.mergeFiles != config.plugins.YouTube.mergeFiles.value:
+		else:
+			self.save()
+
+	def save(self):
+		if self.mergeFiles != config.plugins.YouTube.mergeFiles.value:
 			if self.mergeFiles:
 				self.session.openWithCallback(self.removeCallback,
 					MessageBox, _('You have disabled the merge of downloaded files.\nInstalled FFmpeg is no longer necessary.\nDo you want to remove FFmpeg?'))
@@ -2132,41 +2254,34 @@ class YouTubeSetup(ConfigListScreen, Screen):
 		if not answer:
 			self.login = config.plugins.YouTube.login.value = False
 		else:
-			from .OAuth import OAuth
-			self.splitTimer = eTimer()
-			self.splitTimer.timeout.callback.append(self.splitTimerStop)
-			self.oauth = OAuth()
-			url, user_code = self.oauth.get_user_code()
-			if user_code:
-				msg = _('Go to %s\nand enter the code %s') % (url, user_code)
+			self.login_wait = LoginWait(self.loginEnded)
+			if self.login_wait.user_code:
+				msg = _('Go to %s\nand enter the code %s') % (self.login_wait.url, self.login_wait.user_code)
 				print('[YouTube] Wait until the user has entered the login code')
 				self.mbox = self.session.openWithCallback(self.mboxClosed,
 						MessageBox, msg, MessageBox.TYPE_INFO)
-				self.splitTimer.start(self.oauth.retry_interval * 1000, True)
+				self.login_wait.start()
 			else:
 				print('[YouTube] Error in OAuth!')
 				self.session.open(MessageBox, ERROR_WARNING, MessageBox.TYPE_INFO, timeout=5)
 
 	def mboxClosed(self, *args):
-		""" The user closed the code message: the code is still awaited """
+		""" By the user (the code is still awaited) or by loginEnded """
 		self.mbox = None
+		if self.login_failed:
+			self.loginFailed()
 
-	def splitTimerStop(self):  # pragma: no cover
-		# Here we waiting until the user enter a code
-		if not self.oauth:
-			return
-		refresh_token, retry_interval = self.oauth.get_new_token()
-		if retry_interval:
-			self.splitTimer.start(retry_interval * 1000, True)
-			return
-		if self.mbox:
-			self.mbox.close()
-		self.splitTimer = None
-		self.oauth = None
-		if refresh_token:
-			print('[YouTube] Get refresh token')
-			config.plugins.YouTube.refreshToken.value = refresh_token
-			config.plugins.YouTube.refreshToken.save()
-		else:  # denied or the code expired
+	def loginEnded(self, success):
+		""" The code was entered, or it was denied or expired """
+		self.login_wait = None
+		if not success:
 			self.login = config.plugins.YouTube.login.value = False
-			self.session.open(MessageBox, ERROR_WARNING, MessageBox.TYPE_INFO, timeout=5)
+			self.login_failed = True
+		if self.mbox:
+			self.mbox.close()  # enigma2 opens no other message until mboxClosed
+		elif self.login_failed:
+			self.loginFailed()
+
+	def loginFailed(self):
+		self.login_failed = False
+		self.session.open(MessageBox, ERROR_WARNING, MessageBox.TYPE_INFO, timeout=5)

@@ -38,6 +38,7 @@ class TestFavorites(unittest.TestCase):
 		with open(self.path, 'w') as f:
 			f.write('{not json')
 		self.assertEqual(YouTubeFavorites(self.path).channels, [])
+		self.assertTrue(os.path.exists(self.path + '.bak'))
 		with open(self.path, 'w') as f:
 			json.dump([{'id': 'UC' + A, 'title': 'A'}, {'title': 'no id'}, 'x', {'id': 'UC' + A}], f)
 		self.assertEqual([c['id'] for c in YouTubeFavorites(self.path).channels], ['UC' + A])

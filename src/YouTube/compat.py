@@ -209,7 +209,7 @@ def compat_urlopen(url, timeout=5):
 
 
 def compat_urlretrieve(url, filename, timeout=5):
-	""" Save url to filename, with a time limit """
+	""" Save url to filename; timeout is for the connection and for each read """
 	response = compat_urlopen(url, timeout)
 	try:
 		data = response.read()

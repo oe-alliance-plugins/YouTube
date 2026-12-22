@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: YouTube-plus-minitv-git1172-r0.0-Mod-Petry\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 16:27+0100\n"
+"POT-Creation-Date: 2026-12-22 16:53+0100\n"
 "PO-Revision-Date: 2023-12-08 17:23+0100\n"
 "Last-Translator: Dario Croci <spaeleus@croci.org>\n"
 "Language-Team: Dario Croci <spaeleus@croci.org>\n"
@@ -485,6 +485,9 @@ msgid "There was an error!"
 msgstr "Si è verificato un errore."
 
 msgid "This live stream is already in the bouquet."
+msgstr ""
+
+msgid "This video is only available as a stream and cannot be downloaded."
 msgstr ""
 
 msgid "Title"

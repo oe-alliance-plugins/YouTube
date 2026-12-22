@@ -7,6 +7,7 @@ login and does not change the subscriptions of the YouTube account.
 from __future__ import print_function
 
 import os
+import re
 import sys
 from json import dump, load
 
@@ -47,7 +48,14 @@ class YouTubeFavorites(object):
 		try:
 			with open(self.path) as f:
 				data = load(f)
-		except (IOError, OSError, ValueError):
+		except (IOError, OSError):
+			return []
+		except ValueError as e:
+			print('[YouTube] Broken favorites file, kept as .bak', e)
+			try:  # the next change writes a new file
+				os.rename(self.path, self.path + '.bak')
+			except OSError as error:
+				print('[YouTube] Error rename favorites', error)
 			return []
 		channels = []
 		seen = set()
@@ -55,7 +63,8 @@ class YouTubeFavorites(object):
 			try:
 				_id = channel_id(_text(channel['id']))
 				title = _text(channel.get('title') or _id)
-				thumbnail = _text(channel.get('thumbnail') or '')
+				# 800x800 pixels need much memory, saved from the subscriptions before
+				thumbnail = re.sub('=s800-', '=s240-', _text(channel.get('thumbnail') or ''))
 			except (AttributeError, KeyError, TypeError):
 				continue
 			if _id and _id not in seen:

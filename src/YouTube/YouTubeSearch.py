@@ -89,7 +89,7 @@ class YouTubeVirtualKeyBoard(VirtualKeyBoard):
 
 class YouTubeSearch(Screen, ConfigListScreen):
 	if screenwidth == 'svg':
-		skin = svg_skin("""<screen position="center,150*f" size="630*f,370*f">
+		skin = """<screen position="center,150*f" size="630*f,370*f">
 				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/YouTube/YouTube.svg" \
 					position="15*f,6*f" size="100*f,40*f" transparent="1" alphatest="blend" scale="1" />
 				<widget name="config" position="130*f,15*f" size="485*f,30*f" zPosition="2" \
@@ -121,7 +121,7 @@ class YouTubeSearch(Screen, ConfigListScreen):
 					transparent="1" alphatest="blend" scale="1" />
 				<widget name="HelpWindow" position="400*f,540*f" size="1,1" zPosition="5" \
 					pixmap="skin_default/buttons/vkey_icon.svg" transparent="1" alphatest="blend" />
-			</screen>""")
+			</screen>"""
 	elif screenwidth == 1280:
 		skin = """<screen position="center,150" size="630,370">
 				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/YouTube/YouTube_HD.png" \
@@ -227,6 +227,9 @@ class YouTubeSearch(Screen, ConfigListScreen):
 
 	def __init__(self, session, cur_list):
 		Screen.__init__(self, session)
+		if screenwidth == 'svg':
+			# at each start: the skin factor changes with a skin of another resolution
+			self.skin = svg_skin(self.skin)
 		self.curList = cur_list
 		self.title = _('Search')
 		self['key_red'] = StaticText(_('Exit'))
