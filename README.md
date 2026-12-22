@@ -25,9 +25,9 @@ Search and watch YouTube videos and manage your YouTube account - all on your En
 - Audio track of the original language or of the search language, never the
   "stable volume" (DRC) copy when a normal one exists
 - Other languages of a video with the AUDIO key during playback (DASH with
-  exteplayer3), at the same position
-- Media player chosen automatically (exteplayer3 through ServiceApp for DASH,
-  else the image's player), or set by hand
+  exteplayer3 or gstplayer2), at the same position
+- Media player chosen automatically (exteplayer3 or gstplayer2 through
+  ServiceApp for DASH, else the image's player), or set by hand
 - Resume from the last position, play next / previous, repeat
 - Skip sponsor segments marked by the [SponsorBlock](https://sponsor.ajay.app)
   community (off by default; only the first characters of a hash of the

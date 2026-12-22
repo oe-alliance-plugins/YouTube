@@ -226,13 +226,22 @@ def has_ffmpeg():
 
 def service_type(video_url):
 	""" Player for a video url. Automatic: DASH (video and audio from two urls)
-	on exteplayer3, which can seek in it, everything else on the default player """
+	on exteplayer3 or a gstplayer2 which can seek in it, everything else on the
+	default player """
 	player = config.plugins.YouTube.player.value
 	if player != 'auto':
 		return int(player)
-	if SUBURI in video_url and os.path.exists('/usr/bin/exteplayer3') and has_serviceapp():
-		return 5002
+	if SUBURI in video_url and has_serviceapp():
+		if os.path.exists('/usr/bin/exteplayer3'):
+			return 5002
+		if can_seek_dash(5001):
+			return 5001
 	return 4097
+
+
+def can_seek_dash(player):
+	""" Players which can seek in DASH: exteplayer3 and gstplayer2 since 10041 """
+	return player == 5002 or player == 5001 and player_version('GSTPLAYER') >= 10041
 
 
 def load_positions():
@@ -327,7 +336,7 @@ class YouTubePlayer(MoviePlayer):
 	def __serviceStart(self):
 		if not self.started:
 			self.started = True
-			if self.seekPosition and (SUBURI not in self.current[6] or self.service_type == 5002):
+			if self.seekPosition and (SUBURI not in self.current[6] or can_seek_dash(self.service_type)):
 				self.session.openWithCallback(self.messageBoxCallback, MessageBox,
 						text=_('Resume playback from the previous position?'), timeout=5)
 			if config.plugins.YouTube.sponsorBlock.value and not self.is_live:
@@ -404,7 +413,7 @@ class YouTubePlayer(MoviePlayer):
 		""" The languages of the video; the player gets one of them only, so
 		it starts again at the same position with the other one. This needs a
 		player which can seek in DASH. """
-		if not self.audio_tracks or self.service_type != 5002 or SUBURI not in self.current[6]:
+		if not self.audio_tracks or not can_seek_dash(self.service_type) or SUBURI not in self.current[6]:
 			MoviePlayer.audioSelection(self)
 			return
 		playing = self.current[6].split(SUBURI, 1)[1]

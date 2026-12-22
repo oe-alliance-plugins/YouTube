@@ -114,16 +114,18 @@ def player():
 	""" Returns a function which opens the player """
 	with io.open(UI, encoding='utf-8') as source:
 		tree = ast.parse(source.read().encode('utf-8'))
-	tree.body = [node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == 'YouTubePlayer']
+	tree.body = [node for node in tree.body if getattr(node, 'name', '') in ('YouTubePlayer', 'can_seek_dash')]
 	events = {}
 	names = {
 		'MoviePlayer': MoviePlayer, 'eTimer': Timer, 'eServiceReference': Reference, 'iPlayableService': Events,
 		'ServiceEventTracker': lambda screen, eventmap: events.update(eventmap), 'InfoBar': type('I', (), {'instance': None}),
 		'config': Config, 'SUBURI': SUBURI, '_': lambda text: text, 'ChoiceBox': None, 'MessageBox': None,
-		'iServiceInformation': type('S', (), {'sUser': 100}), 'load_positions': list, 'service_type': lambda url: 5002 if SUBURI in url else 4097}
+		'iServiceInformation': type('S', (), {'sUser': 100}), 'load_positions': list}
 	exec(compile(tree, UI, 'exec'), names)
 
-	def open_player(url, saved=None, **kwargs):
+	def open_player(url, saved=None, gst=None, **kwargs):
+		names['player_version'] = lambda name: gst or 0
+		names['service_type'] = lambda url: (5001 if gst is not None else 5002) if SUBURI in url else 4097
 		names['save_positions'] = lambda positions: saved.extend(positions)
 		current = ('id', None, None, 'title', '', '', url, None)
 		new = names['YouTubePlayer'](Session(), Reference(names['service_type'](url), 0, url), current, **kwargs)
@@ -235,3 +237,12 @@ def test_audio_of_the_receiver(player, url, tracks):
 	p.audioSelection()
 	assert p.receiver_audio == 1
 	assert p.session.dialog is None
+
+
+@pytest.mark.parametrize('version,tracks', ((0, False), (10040, False), (10041, True)))
+def test_audio_track_gstplayer(player, version, tracks):
+	""" Only a gstplayer2 which can seek in DASH """
+	p = player('video' + SUBURI + 'en', gst=version, audio_tracks=TRACKS)
+	p.audioSelection()
+	assert (p.session.dialog is not None) == tracks
+	assert p.receiver_audio == (0 if tracks else 1)
