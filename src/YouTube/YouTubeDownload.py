@@ -1,18 +1,46 @@
 from __future__ import print_function
 
 import os
+import re
+import sys
 
 from enigma import eTimer
-from Components.config import config
 from Components.ActionMap import ActionMap
 from Components.FileList import FileList
 from Components.Sources.List import List
 from Components.Sources.StaticText import StaticText
-from Components.Task import Task, Job, job_manager
+from Components.Task import Job, ReturncodePostcondition, Task, job_manager
 from Screens.Screen import Screen
 from Tools.Downloader import downloadWithProgress
 
-from . import _, screenwidth
+from . import _, screenwidth, svg_skin
+from .YouTubeLog import log as print
+
+
+# not allowed in file names on FAT and NTFS
+RESERVED_CHARS = u'\\/:*?"<>|'
+MAX_NAME_BYTES = 200  # room for "_suburi.mp4.meta" within 255 bytes
+
+
+def safe_filename(title, fallback):
+	""" A file name from the title which is valid on every file system,
+	the fallback (video id) when nothing is left of the title """
+	if isinstance(title, bytes):
+		title = title.decode('utf-8', 'ignore')
+	name = u''.join(u'-' if c in RESERVED_CHARS or ord(c) < 32 else c for c in title or u'')
+	# the quote would break the merge command line
+	name = name.replace(u"'", u'\u2019').strip(u' .')
+	name = name.encode('utf-8')[:MAX_NAME_BYTES].decode('utf-8', 'ignore').strip(u' .')
+	if not name:
+		name = u'%s' % fallback
+	if sys.version_info[0] == 2:  # paths are utf-8 str
+		name = name.encode('utf-8')
+	return name
+
+
+def active_downloads():
+	""" True while a video download of this plugin is waiting or running """
+	return any(isinstance(job, DownloadJob) for job in job_manager.getPendingJobs())
 
 
 class YouTubeDirBrowser(Screen):
@@ -37,29 +65,40 @@ class YouTubeDirBrowser(Screen):
 			self.filelist.descent()
 
 	def use(self):
-		current_dir = self['filelist'].getCurrentDirectory()
-		dir_name = self['filelist'].getFilename()
-		if current_dir is None or \
-			(self.filelist.canDescent() and dir_name and len(dir_name) > len(current_dir)):
+		""" The selected directory; on the ".." entry the current one """
+		current_dir = self.filelist.getCurrentDirectory()
+		dir_name = self.filelist.getFilename()
+		if current_dir is None:  # the list of mount points
+			if dir_name:
+				self.close(dir_name)
+		elif self.filelist.canDescent() and dir_name and len(dir_name) > len(current_dir):
 			self.close(dir_name)
+		else:
+			self.close(current_dir)
 
 	def cancel(self):
 		self.close(False)
 
 
 class DownloadJob(Job):
-	def __init__(self, url, outputfile, title, download_stop):
+	def __init__(self, url, outputfile, title, merge_format=None):
+		""" merge_format: container to merge a DASH video with its audio
+		into, chosen when the download starts; None keeps both files """
 		Job.__init__(self, title)
-		DownloadTask(self, url, outputfile, download_stop)
+		DownloadTask(self, url, outputfile, merge_format)
 
 
 class DownloadTask(Task):
-	def __init__(self, job, url, outputfile, download_stop):
+	def __init__(self, job, url, outputfile, merge_format=None):
 		Task.__init__(self, job, _('Downloading'))
 		self.url = url
 		self.outputfile = outputfile
-		self.downloadStop = download_stop
+		self.merge_format = merge_format
 		self.totalSize = 0
+		self.download = None
+		self.task_finished = False
+		self.aborted = False
+		self.postconditions.append(ReturncodePostcondition())  # else a failed download counts as finished
 
 	def run(self, callback):
 		self.callback = callback
@@ -68,115 +107,143 @@ class DownloadTask(Task):
 		self.download.start().addCallback(self.downloadFinished)\
 			.addErrback(self.downloadFailed)
 
+	def abort(self, *args):
+		print('[YouTubeDownload] Abort download')
+		if self.download is None:  # not started yet
+			Task.abort(self, *args)
+			return
+		self.aborted = True
+		try:
+			self.download.stop()
+		except Exception as e:
+			print('[YouTubeDownload] Error stop download', e)
+		self.removePartialFile()
+		self.finishTask(0)
+
+	def finishTask(self, returncode):
+		""" The job goes on once: after abort the errback comes too """
+		if not self.task_finished:
+			self.task_finished = True
+			# no error message when the user stopped it
+			Task.processFinished(self, 0 if self.aborted else returncode)
+
 	def downloadProgress(self, currentbytes, totalbytes):
-		self.progress = int(currentbytes / float(totalbytes) * 100)
-		self.totalSize = totalbytes
+		if totalbytes > 0:
+			self.progress = max(0, min(100, int(currentbytes * 100.0 / totalbytes)))
+			self.totalSize = totalbytes
+
+	def removePartialFile(self):
+		""" A broken audio file must not be merged with the video later """
+		names = [self.outputfile]
+		if not self.outputfile.endswith('.m4a'):
+			names.append(self.metaFile(self.merge_format))
+		for name in names:
+			try:
+				if os.path.exists(name):
+					os.remove(name)
+			except OSError as e:
+				print('[YouTubeDownload] Error delete partial file', e)
+
+	def metaFile(self, merge_format):
+		if merge_format:
+			return '%s.%s.meta' % (self.outputfile[:-11], merge_format)
+		return '%s.meta' % self.outputfile
+
+	def keepUnmerged(self):
+		""" The title and description belong to the video file then """
+		try:
+			os.rename(self.metaFile(self.merge_format), self.metaFile(None))
+		except OSError as e:
+			print('[YouTubeDownload] Error rename meta file', e)
 
 	def downloadFinished(self, result):
-		Task.processFinished(self, 0)
-		self.downloadStop()
-		if '_suburi.mp4' in self.outputfile and \
-			config.plugins.YouTube.mergeFiles.value and \
-			os.path.exists('%s.m4a' % self.outputfile[:-11]) and \
-			not os.path.exists('%s.ts' % self.outputfile[:-11]):
-			from Components.Console import Console
-			Console().ePopen("ffmpeg -i '%s' -i '%s.m4a' -c copy '%s.ts'" % (self.outputfile,
-				self.outputfile[:-11], self.outputfile[:-11]), self.mergeCompleted)
+		self.finishTask(0)
+		if not self.outputfile.endswith('_suburi.mp4') or not self.merge_format:
+			return
+		audio = '%s.m4a' % self.outputfile[:-11]
+		if not os.path.exists(audio):
+			print('[YouTubeDownload] No audio file, video is not merged')
+			self.keepUnmerged()
+			return
+		merged = '%s.%s' % (self.outputfile[:-11], self.merge_format)
+		if os.path.exists(merged):
+			return
+		extra = ' -movflags +faststart' if self.merge_format == 'mp4' else ''
+		from Components.Console import Console
 
-	def mergeCompleted(self, result, retval, extra_args):
-		if os.path.exists('%s.ts' % self.outputfile[:-11]):
+		def q(path):
+			return "'%s'" % path.replace("'", "'\\''")
+		Console().ePopen('ffmpeg -loglevel error -i %s -i %s -map 0:v:0 -map 1:a:0 -c copy%s %s' % (
+			q(self.outputfile), q(audio), extra, q(merged)), self.mergeCompleted)
+
+	def mergeCompleted(self, result, retval, extra_args=None):  # NOSONAR ePopen callback signature
+		merged = '%s.%s' % (self.outputfile[:-11], self.merge_format)
+		if retval == 0 and os.path.exists(merged) and os.path.getsize(merged) > 0:
 			try:
 				os.remove(self.outputfile)
 				os.remove('%s.m4a' % self.outputfile[:-11])
-			except Exception as e:
+			except OSError as e:
 				print('[YouTubeDownload] Error delete file', e)
+		else:
+			print('[YouTubeDownload] Merge failed', retval, result)
+			try:
+				if os.path.exists(merged):
+					os.remove(merged)
+			except OSError as e:
+				print('[YouTubeDownload] Error delete file', e)
+			self.keepUnmerged()
 
 	def downloadFailed(self, failure_instance=None, error_message=''):
 		print('[YouTubeDownload] Video download failed')
 		if error_message == '' and failure_instance is not None:
-			error_message = failure_instance.getErrorMessage()
-			print('[YouTubeDownload] error', str(error_message))
-		Task.processFinished(self, 1)
-		self.downloadStop()
+			# a Failure, an exception or a text, depending on the image
+			if hasattr(failure_instance, 'getErrorMessage'):
+				failure_instance = failure_instance.getErrorMessage()
+			error_message = str(failure_instance)
+			print('[YouTubeDownload] error', error_message)
+		self.log = [error_message]  # shown by ReturncodePostcondition
+		self.removePartialFile()
+		self.finishTask(1)
+
+
+DOWNLOAD_LIST_SKIN = """<screen position="center,center" size="720*f,370*f">
+		<widget source="list" render="Listbox" position="center,30*f" size="690*f,270*f" \
+			scrollbarMode="showOnDemand" >
+			<convert type="TemplatedMultiContent" >
+				{"template": [
+					MultiContentEntryText(pos=(5*f,1), size=(270*f,22*f), \
+						font=0, flags=RT_HALIGN_LEFT, text=1),  # Title
+					MultiContentEntryText(pos=(280*f,1), size=(120*f,22*f), \
+						font=0, flags=RT_HALIGN_RIGHT, text=2),  # State
+					MultiContentEntryProgress(pos=(410*f,4*f), size=(100*f,22*f), \
+						percent=-3), # Progress
+					MultiContentEntryText(pos=(520*f,1), size=(80*f,22*f), \
+						font=0, flags=RT_HALIGN_LEFT, text=4),  # Percentage
+					MultiContentEntryText(pos=(600*f,1), size=(86*f,22*f), \
+						font=0, flags=RT_HALIGN_RIGHT, text=5),  # Size
+					],
+				"fonts": [gFont("Regular",20*f)],
+				"itemHeight": 30*f}
+			</convert>
+		</widget>
+		<ePixmap position="center,323*f" size="140*f,40*f" pixmap="skin_default/buttons/red.svg" \
+			transparent="1" alphatest="blend" scale="1" />
+		<widget source="key_red" render="Label" position="center,328*f" zPosition="2" \
+			size="140*f,30*f" valign="center" halign="center" font="Regular;22*f" transparent="1" />
+		</screen>"""
+
+
+def png_skin(skin, factor):
+	""" The same screen with pixel sizes and png buttons """
+	skin = re.sub(r'(\d+)\*f', lambda m: str(int(int(m.group(1)) * factor)), skin)
+	return skin.replace('.svg', '.png').replace('"blend"', '"on"')
 
 
 class YouTubeDownloadList(Screen):
 	if screenwidth == 'svg':
-		skin = """<screen position="center,center" size="720*f,370*f">
-				<widget source="list" render="Listbox" position="center,30*f" size="690*f,270*f" \
-					scrollbarMode="showOnDemand" >
-					<convert type="TemplatedMultiContent" >
-						{"template": [
-							MultiContentEntryText(pos=(5*f,1), size=(270*f,22*f), \
-								font=0, flags=RT_HALIGN_LEFT, text=1),  # Title
-							MultiContentEntryText(pos=(280*f,1), size=(120*f,22*f), \
-								font=0, flags=RT_HALIGN_RIGHT, text=2),  # State
-							MultiContentEntryProgress(pos=(410*f,4*f), size=(100*f,22*f), \
-								percent=-3), # Progress
-							MultiContentEntryText(pos=(520*f,1), size=(80*f,22*f), \
-								font=0, flags=RT_HALIGN_LEFT, text=4),  # Percentage
-							MultiContentEntryText(pos=(600*f,1), size=(86*f,22*f), \
-								font=0, flags=RT_HALIGN_RIGHT, text=5),  # Size
-							],
-						"fonts": [gFont("Regular",20*f)],
-						"itemHeight": 30*f}
-					</convert>
-				</widget>
-				<ePixmap position="center,323*f" size="140*f,40*f" pixmap="skin_default/buttons/red.svg" \
-					transparent="1" alphatest="blend" />
-				<widget source="key_red" render="Label" position="center,328*f" zPosition="2" \
-					size="140*f,30*f" valign="center" halign="center" font="Regular;22*f" transparent="1" />
-				</screen>"""
-	elif screenwidth == 1920:
-		skin = """<screen position="center,center" size="945,555">
-				<widget source="list" render="Listbox" position="center,45" size="900,405" \
-					scrollbarMode="showOnDemand" >
-					<convert type="TemplatedMultiContent" >
-						{"template": [
-							MultiContentEntryText(pos=(15,1), size=(465,33), \
-								font=0, flags=RT_HALIGN_LEFT, text=1), # Title
-							MultiContentEntryText(pos=(345,1), size=(225,33), \
-								font=0, flags=RT_HALIGN_RIGHT, text=2), # State
-							MultiContentEntryProgress(pos=(585,6), size=(150,33), \
-								percent=-3), # Progress
-							MultiContentEntryText(pos=(750,1), size=(120,33), \
-								font=0, flags=RT_HALIGN_LEFT, text=4), # Percentage
-							],
-						"fonts": [gFont("Regular",30)],
-						"itemHeight": 45}
-					</convert>
-				</widget>
-				<ePixmap position="center,484" size="210,60" pixmap="skin_default/buttons/red.png" \
-					transparent="1" alphatest="on" />
-				<widget source="key_red" render="Label" position="center,485" zPosition="2" \
-					size="210,60" valign="center" halign="center" font="Regular;33" transparent="1" />
-				</screen>"""
+		skin = svg_skin(DOWNLOAD_LIST_SKIN)
 	else:
-		skin = """<screen position="center,center" size="720,370">
-				<widget source="list" render="Listbox" position="center,30" size="690,270" \
-					scrollbarMode="showOnDemand" >
-					<convert type="TemplatedMultiContent" >
-						{"template": [
-							MultiContentEntryText(pos=(5,1), size=(270,22), \
-								font=0, flags=RT_HALIGN_LEFT, text=1),  # Title
-							MultiContentEntryText(pos=(280,1), size=(120,22), \
-								font=0, flags=RT_HALIGN_RIGHT, text=2),  # State
-							MultiContentEntryProgress(pos=(410,4), size=(100,22), \
-								percent=-3), # Progress
-							MultiContentEntryText(pos=(520,1), size=(80,22), \
-								font=0, flags=RT_HALIGN_LEFT, text=4),  # Percentage
-							MultiContentEntryText(pos=(600,1), size=(86,22), \
-								font=0, flags=RT_HALIGN_RIGHT, text=5),  # Size
-							],
-						"fonts": [gFont("Regular",20)],
-						"itemHeight": 30}
-					</convert>
-				</widget>
-				<ePixmap position="center,323" size="140,40" pixmap="skin_default/buttons/red.png" \
-					transparent="1" alphatest="on" />
-				<widget source="key_red" render="Label" position="center,328" zPosition="2" \
-					size="140,30" valign="center" halign="center" font="Regular;22" transparent="1" />
-				</screen>"""
+		skin = png_skin(DOWNLOAD_LIST_SKIN, 1.5 if screenwidth == 1920 else 1)
 
 	def __init__(self, session):
 		Screen.__init__(self, session)
@@ -193,15 +260,19 @@ class YouTubeDownloadList(Screen):
 		self.progressTimer.callback.append(self.updateDownloadList)
 
 	def cleanVariables(self):
+		self.progressTimer.stop()
 		del self.progressTimer
 
 	def updateDownloadList(self):
 		self.progressTimer.stop()
 		download_list = []
 		for job in job_manager.getPendingJobs():
-			task = job.tasks[job.current_task]
+			if not job.tasks:
+				continue
+			# after the last task current_task is behind the list
+			task = job.tasks[min(job.current_task, len(job.tasks) - 1)]
 			total_size = ''
-			if hasattr(task, 'totalSize') and task.totalSize > 0:
+			if getattr(task, 'totalSize', 0) > 0:
 				total_size = _('%.1fMB') % (task.totalSize / 1000000.0)
 			download_list.append((job, '%s ...' % job.name, job.getStatustext(),
 				int(task.progress), '%s%%' % str(task.progress), total_size))

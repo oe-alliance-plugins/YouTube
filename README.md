@@ -15,15 +15,27 @@ Search and watch YouTube videos and manage your YouTube account - all on your En
 **Key features**
 - Search videos, channels, playlists and live broadcasts, with search history,
   region, language, order and safe search settings
-- Public feeds: top rated, most viewed, recent, HD videos, shows, movies
-- Your account: subscriptions, playlists, liked videos, uploads, rating,
-  subscribing (sign in with a code on another device)
+- Your account: subscriptions, playlists, liked videos, rating, subscribing
+  (sign in with a code on another device)
 - Favorite channels without an account
-- Playback with DASH (video and audio as two streams), with the original
-  audio track preferred over auto-dubbed ones
-- Media player: the image's own, exteplayer3 or gstplayer
+- Channel lists filtered on videos, Shorts or both
+- Playback up to 2160p with DASH (video and audio as two streams), live HLS
+  by the resolution and frame rate the receiver supports
+- The next lower quality when a video does not start
+- Audio track of the original language or of the search language, never the
+  "stable volume" (DRC) copy when a normal one exists
+- Other languages of a video with the AUDIO key during playback (DASH with
+  exteplayer3 or gstplayer2), at the same position
+- Media player chosen automatically (exteplayer3 or gstplayer2 through
+  ServiceApp for DASH, else the image's player), or set by hand
 - Resume from the last position, play next / previous, repeat
-- Download videos
+- Skip sponsor segments marked by the [SponsorBlock](https://sponsor.ajay.app)
+  community (off by default; only the first characters of a hash of the
+  video id are sent)
+- Live streams into the bouquet "YouTube" through streamlinksrv
+- Download videos, merged with FFmpeg into MKV, MP4 or TS
+- Log for error reports: into the enigma2 log or a file of its own, keys and
+  the IP address are masked
 
 Package: `enigma2-plugin-extensions-youtube`
 
@@ -41,6 +53,7 @@ The plugin comes with an API key and OAuth client of its own. To use yours, put 
     <td>
       <a href="https://github.com/oe-alliance-plugins/YouTube/actions/workflows/buildbot.yml"><img alt="Build" src="https://github.com/oe-alliance-plugins/YouTube/actions/workflows/buildbot.yml/badge.svg"></a>
       <a href="https://github.com/oe-alliance-plugins/YouTube/actions/workflows/compile.yml"><img alt="Compile" src="https://github.com/oe-alliance-plugins/YouTube/actions/workflows/compile.yml/badge.svg"></a>
+      <a href="https://github.com/oe-alliance-plugins/YouTube/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/oe-alliance-plugins/YouTube/actions/workflows/tests.yml/badge.svg"></a>
       <br>
       <a href="https://github.com/oe-alliance-plugins/YouTube/actions/workflows/pylint.yml"><img alt="Lint" src="https://github.com/oe-alliance-plugins/YouTube/actions/workflows/pylint.yml/badge.svg"></a>
       <a href="https://github.com/oe-alliance-plugins/YouTube/actions/workflows/ruff.yml"><img alt="Ruff" src="https://github.com/oe-alliance-plugins/YouTube/actions/workflows/ruff.yml/badge.svg"></a>
@@ -149,6 +162,19 @@ The project author is not responsible for how this software is used by others. I
 Users are solely responsible for determining the legality of their actions.
 
 This repository has no control over the streams, links, or the legality of the content provided by the different hosts (including all mirror sites). It is the end user's responsibility to ensure the legal use of these streams, and we strongly recommend verifying that the content complies with all applicable laws, including copyright laws and regulations of your country's jurisdiction before use.
+
+---
+
+### 🛠️ Tests
+
+[tests.yml](.github/workflows/tests.yml) runs pytest on Python 3 and 2.7: offline tests of the format, audio and
+HLS choice, and live tests against YouTube (also weekly). The code has to run on both, Python 2.7 for older images.
+Offline tests locally (the script changes `src/YouTube`: run it in a copy):
+
+```sh
+sh .github/scripts/prepare-tests.sh
+pytest test/test_offline.py
+```
 
 ---
 
