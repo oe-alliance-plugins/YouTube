@@ -7,11 +7,11 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from src.compat import compat_urlopen  # noqa: E402
-from src.jsinterp import JSInterpreter  # noqa: E402
-from src.jsinterp import JSUndefined  # noqa: E402
-from src.YouTubeApi import YouTubeApi  # noqa: E402
-from src.YouTubeVideoUrl import YouTubeVideoUrl  # noqa: E402
+from src.YouTube.compat import compat_urlopen  # noqa: E402
+from src.YouTube.jsinterp import JSInterpreter  # noqa: E402
+from src.YouTube.jsinterp import JSUndefined  # noqa: E402
+from src.YouTube.YouTubeApi import YouTubeApi  # noqa: E402
+from src.YouTube.YouTubeVideoUrl import YouTubeVideoUrl  # noqa: E402
 
 
 def get_video_id(q, event_type, order, s_type):

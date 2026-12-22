@@ -5,6 +5,9 @@ from os import environ
 from Components.Language import language
 from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
+PluginLanguageDomain = "YouTube"  # read by locale/updatepot.sh
+__version__ = "1.0"  # read by setup.py and autotag.yml
+
 
 def locale_init():
 	try:
