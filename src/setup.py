@@ -1,33 +1,18 @@
-from __future__ import print_function
-from distutils.core import setup
-import os
+from re import search
+from setuptools import setup
+import setup_translate
 
-
-PLUGIN_DIR = 'Extensions.YouTube'
-
-
-def compile_translate():
-	for lang in os.listdir('po'):
-		if lang.endswith('.po'):
-			src = os.path.join('po', lang)
-			lang = lang[:-3]
-			destdir = os.path.join('src/locale', lang, 'LC_MESSAGES')
-			if not os.path.exists(destdir):
-				os.makedirs(destdir)
-			dest = os.path.join(destdir, 'YouTube.mo')
-			print("Language compile %s -> %s" % (src, dest))
-			if os.system("msgfmt '%s' -o '%s'" % (src, dest)) != 0:
-				raise RuntimeError("Failed to compile", src)
-
-
-compile_translate()
-
+pkg = 'Extensions.YouTube'
+with open('YouTube/__init__.py', encoding='utf-8') as f:
+    version = search(r'__version__ = "([^"]+)"', f.read()).group(1)  # The version is only kept there.
 
 setup(name='enigma2-plugin-extensions-youtube',
-		version='1.0',
-		author='Taapat',
-		author_email='taapat@gmail.com',
-		package_dir={PLUGIN_DIR: 'src'},
-		packages=[PLUGIN_DIR],
-		package_data={PLUGIN_DIR: ['*.png', 'icons/*.png', '*.svg', 'icons/*.svg', 'locale/*/LC_MESSAGES/*.mo']},
-		description='Watch YouTube videos')
+       version=version,
+       author='Taapat',
+       author_email='taapat@gmail.com',
+       description="Watch YouTube videos",
+       package_dir={pkg: 'YouTube'},
+       packages=[pkg],
+       package_data={pkg: ['*.png', '*.svg', 'icons/*.png', 'icons/*.svg', 'locale/*/LC_MESSAGES/*.mo']},
+       cmdclass=setup_translate.cmdclass,  # for translation
+      )
