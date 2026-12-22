@@ -232,17 +232,30 @@ except (NameError, TypeError):
 
 
 class YouTubePlayer(MoviePlayer):
-	def __init__(self, session, service, current):
+	def __init__(self, session, service, current, fallback_urls=()):
 		MoviePlayer.__init__(self, session, service)
 		self.skinName = ['YouTubeMoviePlayer', 'MoviePlayer']
 		self.current = current
 		self.service_type = service.type
 		ServiceEventTracker(screen=self, eventmap={
 				iPlayableService.evStart: self.__serviceStart,
-				iPlayableService.evVideoSizeChanged: self.__serviceStart})  # On exteplayer evStart not working
+				iPlayableService.evVideoSizeChanged: self.__videoStart,  # On exteplayer evStart not working
+				iPlayableService.evTuneFailed: self.playFallback,
+				iPlayableService.evUser + 12: self.playFallback})  # Error message of the player
 		self.servicelist = InfoBar.instance and InfoBar.instance.servicelist
 		self.started = False
 		self.is_live = current[5] == _('Live broadcast')
+		self.fallback_urls = list(fallback_urls)  # tried when the video does not start
+		self.next_url = None
+		self.next_position = 0
+		self.playing = False  # True when the picture is there or the position moves
+		self.playingTimer = eTimer()
+		self.playingTimer.timeout.callback.append(self.playingTimerCheck)
+		self.playingTimer.start(1000, False)
+		self.restartTimer = eTimer()
+		self.restartTimer.timeout.callback.append(self.restartService)
+		self.onClose.append(self.playingTimer.stop)
+		self.onClose.append(self.restartTimer.stop)
 		self.seekPosition = 0
 		# Read once here: the position of this video is taken out, it is
 		# saved again when the user stops the video before its end
@@ -269,6 +282,62 @@ class YouTubePlayer(MoviePlayer):
 				thread.daemon = True
 				thread.start()
 				self.skipTimer.start(1000, False)
+
+	def __videoStart(self):
+		self.__serviceStart()
+		self.setPlaying()
+
+	def playingTimerCheck(self):
+		if self.getPosition():
+			self.setPlaying()
+
+	def getPosition(self):
+		service = self.session.nav.getCurrentService()
+		seek = service and service.seek()
+		position = seek and seek.getPlayPosition()
+		return position[1] if position and not position[0] else 0
+
+	def setPlaying(self):
+		if self.next_url:
+			return  # an event of the service which is replaced now
+		self.playing = True
+		self.playingTimer.stop()
+		if self.next_position:
+			position = self.next_position
+			self.next_position = 0
+			service = self.session.nav.getCurrentService()
+			seek = service and service.seek()
+			if seek:
+				seek.seekTo(position)
+
+	def playFallback(self):
+		""" The next lower quality when the video did not start at all;
+		True when there is one """
+		if self.next_url:
+			return True  # one failure sends several events
+		if self.playing or not self.fallback_urls:
+			return False
+		print('[YouTubePlayer] Video did not start, try the next url')
+		self.playUrl(self.fallback_urls.pop(0))
+		return True
+
+	def playUrl(self, url):
+		""" Replace the service, not within an event of the old one """
+		self.next_url = url
+		self.restartTimer.start(10, True)
+
+	def restartService(self):
+		url = self.next_url
+		self.next_url = None
+		self.current = self.current[:6] + (url,) + self.current[7:]
+		service = eServiceReference(service_type(url), 0, url)
+		service.setName(self.current[3])
+		self.service_type = service.type
+		self.cur_service = service
+		self.playing = False
+		self.playingTimer.start(1000, False)
+		print('[YouTubePlayer] Play:', url)
+		self.session.nav.playService(service)
 
 	def loadSkipSegments(self):
 		from .SponsorBlock import get_segments
@@ -297,7 +366,9 @@ class YouTubePlayer(MoviePlayer):
 				break
 
 	def messageBoxCallback(self, answer):
-		if answer:
+		if answer and not self.playing:
+			self.next_position = self.seekPosition  # as soon as it plays
+		elif answer:
 			service = self.session.nav.getCurrentService()
 			seek = service and service.seek()
 			if seek:
@@ -341,7 +412,16 @@ class YouTubePlayer(MoviePlayer):
 			self.close(answer)
 
 	def doEofInternal(self, playing):
-		self.close([None, config.plugins.YouTube.onMovieEof.value])
+		if self.playFallback():
+			return
+		action = config.plugins.YouTube.onMovieEof.value
+		if not self.playing:
+			if self.seekPosition:  # keep the position for the next try
+				self.lastPosition.extend((self.current[0], self.seekPosition))
+				save_positions(self.lastPosition)
+			if action in ('quit', 'repeat'):  # it would fail again and again
+				action = 'failed'
+		self.close([None, action])
 
 	def getPluginList(self):
 		plist = []
@@ -961,6 +1041,8 @@ class YouTubeMain(Screen):
 			action = action[1]
 			if action == 'quit':
 				pass  # No need to check anything else
+			elif action == 'failed':
+				self.session.open(MessageBox, ERROR_WARNING, MessageBox.TYPE_INFO, timeout=5)
 			elif action == 'repeat':
 				self.ok()
 			elif action == 'ask':
@@ -1034,7 +1116,8 @@ class YouTubeMain(Screen):
 				service.setName(current[3])
 				print('[YouTube] Play:', video_url)
 				self.session.openWithCallback(self.playCallback,
-					YouTubePlayer, service=service, current=current)
+					YouTubePlayer, service=service, current=current,
+					fallback_urls=self.ytdl.fallback_urls)
 			else:
 				self.videoDownload(video_url, current)
 				self.yts.pop(0)

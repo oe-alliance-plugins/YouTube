@@ -191,6 +191,15 @@ def test_dash_with_audio(ytdl, max_resolution):
 	assert ytdl._extract_fmt_video_format([V136, P18, A140], None) == 'https://x/?itag=136&suburi=https://x/?itag=140'
 
 
+def test_fallback_urls(ytdl, max_resolution):
+	""" One url of each lower height """
+	formats = [dict(V136, itag=itag, height=height, url='https://x/?itag=%d' % itag) for itag, height in (
+		(136, 720), (298, 720), (135, 480), (134, 360), (133, 240), (160, 144))]
+	assert 'itag=136' in ytdl._extract_fmt_video_format(formats + [A140], None)
+	assert [url.split('&')[0] for url in ytdl.fallback_urls] == ['https://x/?itag=%d' % itag for itag in (135, 134, 133)]
+	assert all(url.endswith('&suburi=https://x/?itag=140') for url in ytdl.fallback_urls)
+
+
 def test_dash_without_audio(ytdl, max_resolution):
 	assert ytdl._extract_fmt_video_format([V136, P18], None) == 'https://x/?itag=18'
 
@@ -282,6 +291,11 @@ def test_hls_variant(ytdl, monkeypatch, max_height, expected):
 	ytdl._download_webpage = lambda url, *args, **kwargs: HLS_MANIFEST
 	monkeypatch.setattr(YouTubeVideoUrl, '_max_height', staticmethod(lambda: max_height))
 	assert ytdl._extract_from_m3u8('manifest')[0]['url'].rsplit('/', 1)[1] == expected
+
+
+def test_hls_fallback_urls():
+	variants = [{'url': str(n), 'height': height} for n, height in enumerate((1080, 1080, 720, 720, 480, 360, 240))]
+	assert YouTubeVideoUrl._lower_variants(variants) == ['2', '4', '5']
 
 
 def test_m3u8_attributes():

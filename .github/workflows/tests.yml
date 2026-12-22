@@ -36,7 +36,7 @@ jobs:
       - name: Run tests
         env:
           YOUTUBE_PLUGIN_TOKEN: ${{ secrets.YOUTUBE_PLUGIN_TOKEN }}
-        run: pytest -rx -v test/test_offline.py test/test_favorites.py test/test_plugin.py
+        run: pytest -rx -v test/test_offline.py test/test_player.py test/test_favorites.py test/test_plugin.py
 
   python2:
     name: Python 2.7
@@ -60,4 +60,4 @@ jobs:
           # YouTube's reasons have typographic quotes: the xfail summary of
           # pytest 4 cannot write them to an ascii console
           PYTHONIOENCODING: utf-8
-        run: pytest -rx -v test/test_offline.py test/test_favorites.py test/test_plugin.py
+        run: pytest -rx -v test/test_offline.py test/test_player.py test/test_favorites.py test/test_plugin.py

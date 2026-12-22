@@ -43,11 +43,14 @@ VIDEO_FORMAT_GROUPS = (
 	(9999, ('38', '266', '264', '138', '313', '315', '271', '272', '308'))  # 1440p and higher
 )
 
+DASH_AUDIO_FORMATS = ('141', '140', '139', '258', '265', '325', '328', '233', '234')
+
 PRIORITY_VIDEO_FORMAT = ()
 PRIORITY_HEIGHTS = ()
 
 USER_AGENT_WEB = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
 USER_AGENT_VISIONOS = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 15_7_3) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15'
+MAX_FALLBACKS = 3  # lower qualities to try when a video does not start
 PLAYER_ID_TTL = 1800  # seconds a player id of iframe_api is used
 
 
@@ -75,6 +78,7 @@ class YouTubeVideoUrl():
 		self._jsi_cache = {}
 		self._player_id = (None, 0)  # (id, time it was read)
 		self._visitor_id = None
+		self.fallback_urls = []  # lower qualities of the last video, the best first
 		# (n parameter, decrypted n or None): a failure is kept too, all
 		# formats of a video have the same n
 		self.nsig_cache = (None, None)
@@ -388,6 +392,17 @@ class YouTubeVideoUrl():
 		return sorted(url_map, key=lambda k: k['preference'])
 
 	@staticmethod
+	def _lower_variants(variants):
+		""" Urls of the next lower resolutions behind the first variant """
+		urls = []
+		height = variants[0].get('height', 0)
+		for variant in variants[1:]:
+			if variant.get('height', 0) < height:
+				height = variant['height']
+				urls.append(str(variant['url']))
+		return urls[:MAX_FALLBACKS]
+
+	@staticmethod
 	def _is_video_only(fmt):
 		""" A DASH video without sound: it needs an audio track """
 		mime = (fmt.get('mimeType') or '').lower()
@@ -491,11 +506,17 @@ class YouTubeVideoUrl():
 	def _extract_fmt_video_format(self, streaming_formats, player_id):
 		""" Best video format url; a DASH video comes with its audio after SUBURI.
 		A DASH video without audio is skipped (it would play silent), and a format
-		which fails to decrypt does not hide the lower ones. """
+		which fails to decrypt does not hide the lower ones. The next lower
+		resolutions go to fallback_urls. """
 		print('[YouTubeVideoUrl] Try fmt url')
 		audio_url = None
+		best_url = ''
+		last_height = 0
 		for fmt in self._sort_formats(PRIORITY_VIDEO_FORMAT, streaming_formats):
 			itag = str(fmt.get('itag'))
+			height = min(fmt.get('height') or 0, fmt.get('width') or 0) or fmt.get('height') or 0
+			if best_url and not 0 < height < last_height:
+				continue
 			try:
 				url = self._extract_url(fmt, player_id)
 			except Exception as ex:
@@ -510,14 +531,19 @@ class YouTubeVideoUrl():
 					print('[YouTubeVideoUrl] No audio for DASH format %s, skip it' % itag)
 					continue
 				url += SUBURI + audio_url
-			print('[YouTubeVideoUrl] Found fmt url', itag)
-			return url
-		return ''
+			last_height = height
+			if not best_url:
+				print('[YouTubeVideoUrl] Found fmt url', itag)
+				best_url = url
+				continue
+			self.fallback_urls.append(str(url))
+			if len(self.fallback_urls) >= MAX_FALLBACKS:
+				break
+		return best_url
 
 	def _extract_dash_audio_format(self, streaming_formats, player_id):
 		""" If DASH MP4 video add also DASH MP4 audio track"""
 		print('[YouTubeVideoUrl] Try fmt audio url')
-		DASH_AUDIO_FORMATS = ('141', '140', '139', '258', '265', '325', '328', '233', '234')
 		for fmt in self._sort_formats(DASH_AUDIO_FORMATS, streaming_formats, self._audio_language()):
 			try:
 				url = self._extract_url(fmt, player_id)
@@ -705,6 +731,7 @@ class YouTubeVideoUrl():
 			'303', '313', '315', '308'
 		)
 		url = ''
+		self.fallback_urls = []
 		lang = config.plugins.YouTube.searchLanguage.value
 
 		if config.plugins.YouTube.useDashMP4.value:
@@ -780,6 +807,7 @@ class YouTubeVideoUrl():
 				variants = self._extract_from_m3u8(hls_manifest_url)
 				if variants:
 					url = variants[0].get('url')
+					self.fallback_urls = self._lower_variants(variants)
 					print('[YouTubeVideoUrl] Found manifest url')
 
 		if not url:

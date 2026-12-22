@@ -1,0 +1,173 @@
+# -*- coding: utf-8 -*-
+"""Tests of the player class without enigma2: only YouTubePlayer is taken from
+YouTubeUi.py and gets small stand-ins for the parts of enigma2 it uses."""
+from __future__ import print_function
+
+import ast
+import io
+import os
+
+import pytest
+
+UI = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src', 'YouTube', 'YouTubeUi.py')
+SUBURI = '&suburi='
+SECOND = 90000
+
+
+class Timer:
+	def __init__(self):
+		self.callback = []
+		self.timeout = self
+		self.active = False
+
+	def start(self, msec, single=False):
+		self.active = True
+
+	def stop(self):
+		self.active = False
+
+	def fire(self):
+		self.active = False
+		for callback in self.callback:
+			callback()
+
+
+class Reference:
+	def __init__(self, service_type, flags, url):
+		self.type = service_type
+		self.url = url
+
+	def setName(self, name):
+		self.name = name
+
+
+class Session:
+	""" Session, navigation, service and its seek interface in one """
+	def __init__(self):
+		self.nav = self
+		self.played = []
+		self.position = [1, 0]
+		self.seeks = []
+		self.dialog = None
+
+	def getCurrentService(self):
+		return self
+
+	def seek(self):
+		return self
+
+	def getPlayPosition(self):
+		return self.position
+
+	def seekTo(self, position):
+		self.seeks.append(position)
+
+	def playService(self, service):
+		self.position = [1, 0]
+		self.played.append(service.url)
+
+	def openWithCallback(self, callback, screen, **kwargs):
+		self.dialog = (callback, kwargs)
+
+
+class MoviePlayer:
+	def __init__(self, session, service):
+		self.session = session
+		self.onClose = []
+		self.closed = None
+
+	def close(self, answer):
+		self.closed = answer[1]
+
+
+class Value:
+	def __init__(self, value):
+		self.value = value
+
+
+class Config:
+	class plugins:
+		class YouTube:
+			sponsorBlock = Value(False)
+			onMovieEof = Value('repeat')
+
+
+class Events:
+	evStart, evVideoSizeChanged, evTuneFailed, evUser = 0, 1, 2, 100
+
+
+ERROR = Events.evUser + 12
+
+
+@pytest.fixture
+def player():
+	""" Returns a function which opens the player """
+	with io.open(UI, encoding='utf-8') as source:
+		tree = ast.parse(source.read().encode('utf-8'))
+	tree.body = [node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == 'YouTubePlayer']
+	events = {}
+	names = {
+		'MoviePlayer': MoviePlayer, 'eTimer': Timer, 'eServiceReference': Reference, 'iPlayableService': Events,
+		'ServiceEventTracker': lambda screen, eventmap: events.update(eventmap), 'InfoBar': type('I', (), {'instance': None}),
+		'config': Config, 'SUBURI': SUBURI, '_': lambda text: text, 'ChoiceBox': None, 'MessageBox': None,
+		'load_positions': list, 'service_type': lambda url: 5002 if SUBURI in url else 4097}
+	exec(compile(tree, UI, 'exec'), names)
+
+	def open_player(url, saved=None, **kwargs):
+		names['save_positions'] = lambda positions: saved.extend(positions)
+		current = ('id', None, None, 'title', '', '', url, None)
+		new = names['YouTubePlayer'](Session(), Reference(names['service_type'](url), 0, url), current, **kwargs)
+		new.event = lambda event: events[event]()
+		return new
+	return open_player
+
+
+def test_fallback_until_it_plays(player):
+	p = player('1080', fallback_urls=['720', '480'])
+	p.event(Events.evStart)
+	p.event(ERROR)
+	p.doEofInternal(True)  # the same failure
+	assert p.session.played == []  # not within the event
+	p.restartTimer.fire()
+	assert p.session.played == ['720']
+	p.event(Events.evStart)
+	p.event(Events.evTuneFailed)
+	p.restartTimer.fire()
+	assert p.session.played == ['720', '480']
+	p.event(Events.evVideoSizeChanged)
+	p.doEofInternal(True)
+	assert p.closed == 'repeat'
+
+
+def test_no_fallback_after_the_start(player):
+	p = player('1080', fallback_urls=['720'])
+	p.session.position = [0, 5 * SECOND]
+	p.playingTimer.fire()
+	p.event(ERROR)
+	p.doEofInternal(True)
+	assert not p.restartTimer.active
+	assert p.closed == 'repeat'
+
+
+def test_failing_video_is_not_repeated(player):
+	saved = []
+	p = player('1080', saved=saved)
+	p.seekPosition = 60 * SECOND
+	p.event(ERROR)
+	assert p.closed is None
+	p.doEofInternal(True)
+	assert p.closed == 'failed'
+	assert saved == ['id', 60 * SECOND]
+
+
+def test_resume_waits_for_the_picture(player):
+	p = player('1080', fallback_urls=['720'])
+	p.seekPosition = 60 * SECOND
+	p.event(ERROR)
+	p.messageBoxCallback(True)
+	assert p.session.seeks == []
+	p.restartTimer.fire()
+	p.event(Events.evVideoSizeChanged)
+	assert p.session.seeks == [60 * SECOND]
+	p.messageBoxCallback(True)  # now it plays
+	assert p.session.seeks == [60 * SECOND] * 2

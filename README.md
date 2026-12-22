@@ -21,6 +21,7 @@ Search and watch YouTube videos and manage your YouTube account - all on your En
 - Channel lists filtered on videos, Shorts or both
 - Playback up to 2160p with DASH (video and audio as two streams), live HLS
   by the resolution and frame rate the receiver supports
+- The next lower quality when a video does not start
 - Audio track of the original language or of the search language, never the
   "stable volume" (DRC) copy when a normal one exists
 - Media player chosen automatically (exteplayer3 through ServiceApp for DASH,
