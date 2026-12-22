@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Youtube plugin magyar fordítás\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-13 20:19+0200\n"
+"POT-Creation-Date: 2026-12-22 16:45+0000\n"
 "PO-Revision-Date: 2019-02-19 12:57+0100\n"
 "Last-Translator: cp-teamhun\n"
 "Language-Team: cp-teamhun\n"
@@ -29,6 +29,12 @@ msgstr ""
 
 msgid "Active video downloads"
 msgstr "Aktív videó letöltések"
+
+msgid "Add channel to favorites"
+msgstr "Csatorna hozzáadása a kedvencekhez"
+
+msgid "Added to favorites!"
+msgstr "Hozzáadva a kedvencekhez!"
 
 msgid "All"
 msgstr "Összes"
@@ -109,6 +115,9 @@ msgid ""
 msgstr ""
 "A letöltött DASH videó- és hangfájlok összefűzése FFmpeg-el történik.\n"
 "Ha szükséges, az FFmpeg fel lesz telepítve."
+
+msgid "Favorite channels"
+msgstr "Kedvenc csatornák"
 
 #, python-format
 msgid ""
@@ -263,8 +272,14 @@ msgstr "Friss"
 msgid "Relevance"
 msgstr "Fontosság"
 
+msgid "Remove channel from favorites"
+msgstr "Csatorna eltávolítása a kedvencekből"
+
 msgid "Remove my rating"
 msgstr "Távolítsa el a minősítésemet"
+
+msgid "Removed from favorites!"
+msgstr "Eltávolítva a kedvencekből!"
 
 msgid "Repeat"
 msgstr "Ismétlés"
@@ -361,6 +376,13 @@ msgstr "Feliratkozás erre a videócsatornára"
 
 msgid "Subscribed!"
 msgstr "Feliratkozva!"
+
+msgid ""
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Még nincsenek kedvenc csatornák.\n"
+"Csatorna hozzáadásához használja a Menü gombot egy videó- vagy csatornalistában."
 
 msgid ""
 "There was an error in creating entry list!\n"
@@ -493,25 +515,3 @@ msgstr "YouTube beállítás"
 
 msgid "YouTube starting. Please wait..."
 msgstr "A YouTube elindult. Kérem, várjon..."
-
-msgid "Favorite channels"
-msgstr "Kedvenc csatornák"
-
-msgid ""
-"There are no favorite channels yet.\n"
-"Use the menu button in a video or channel list to add a channel."
-msgstr ""
-"Még nincsenek kedvenc csatornák.\n"
-"Csatorna hozzáadásához használja a Menü gombot egy videó- vagy csatornalistában."
-
-msgid "Add channel to favorites"
-msgstr "Csatorna hozzáadása a kedvencekhez"
-
-msgid "Remove channel from favorites"
-msgstr "Csatorna eltávolítása a kedvencekből"
-
-msgid "Added to favorites!"
-msgstr "Hozzáadva a kedvencekhez!"
-
-msgid "Removed from favorites!"
-msgstr "Eltávolítva a kedvencekből!"

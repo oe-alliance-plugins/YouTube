@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: YouTube Plugin slovenský preklad\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-13 20:19+0200\n"
+"POT-Creation-Date: 2026-12-22 16:45+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Warder <ciksa@seznam.cz>\n"
 "Language-Team: \n"
@@ -29,6 +29,12 @@ msgstr "%.1f MB"
 
 msgid "Active video downloads"
 msgstr "Aktívne sťahovanie videí"
+
+msgid "Add channel to favorites"
+msgstr "Pridať kanál do obľúbených"
+
+msgid "Added to favorites!"
+msgstr "Pridané do obľúbených!"
 
 msgid "All"
 msgstr "Všetko"
@@ -108,6 +114,9 @@ msgid ""
 msgstr ""
 "FFmpeg sa použije na zlúčenie stiahnutých DASH video a audio súborov.\n"
 "V prípade potreby sa nainštaluje FFmpeg."
+
+msgid "Favorite channels"
+msgstr "Obľúbené kanály"
 
 #, python-format
 msgid ""
@@ -262,8 +271,14 @@ msgstr "Najnovšie"
 msgid "Relevance"
 msgstr "Relevantnosť"
 
+msgid "Remove channel from favorites"
+msgstr "Odstrániť kanál z obľúbených"
+
 msgid "Remove my rating"
 msgstr "Odstrániť moje hodnotenie"
+
+msgid "Removed from favorites!"
+msgstr "Odstránené z obľúbených!"
 
 msgid "Repeat"
 msgstr "Opakovať"
@@ -361,6 +376,13 @@ msgstr "Prihláste sa na odber tohto videokanála"
 
 msgid "Subscribed!"
 msgstr "Objednaný!"
+
+msgid ""
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Zatiaľ nemáte žiadne obľúbené kanály.\n"
+"Kanál pridáte tlačidlom Menu v zozname videí alebo kanálov."
 
 msgid ""
 "There was an error in creating entry list!\n"
@@ -492,25 +514,3 @@ msgstr "Nastavenie služby YouTube"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube začína. Prosím počkajte..."
-
-msgid "Favorite channels"
-msgstr "Obľúbené kanály"
-
-msgid ""
-"There are no favorite channels yet.\n"
-"Use the menu button in a video or channel list to add a channel."
-msgstr ""
-"Zatiaľ nemáte žiadne obľúbené kanály.\n"
-"Kanál pridáte tlačidlom Menu v zozname videí alebo kanálov."
-
-msgid "Add channel to favorites"
-msgstr "Pridať kanál do obľúbených"
-
-msgid "Remove channel from favorites"
-msgstr "Odstrániť kanál z obľúbených"
-
-msgid "Added to favorites!"
-msgstr "Pridané do obľúbených!"
-
-msgid "Removed from favorites!"
-msgstr "Odstránené z obľúbených!"

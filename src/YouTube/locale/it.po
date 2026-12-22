@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: YouTube-plus-minitv-git1172-r0.0-Mod-Petry\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-13 20:19+0200\n"
+"POT-Creation-Date: 2026-12-22 16:45+0000\n"
 "PO-Revision-Date: 2023-12-08 17:23+0100\n"
 "Last-Translator: Dario Croci <spaeleus@croci.org>\n"
 "Language-Team: Dario Croci <spaeleus@croci.org>\n"
@@ -33,6 +33,12 @@ msgstr "%.1fMB"
 
 msgid "Active video downloads"
 msgstr "Download video attivi"
+
+msgid "Add channel to favorites"
+msgstr "Aggiungere il canale ai preferiti"
+
+msgid "Added to favorites!"
+msgstr "Aggiunto ai preferiti."
 
 msgid "All"
 msgstr "Tutti"
@@ -112,6 +118,9 @@ msgid ""
 msgstr ""
 "FFmpeg verrà utilizzato per unire file video DASH e audio scaricati.\n"
 "FFmpeg verrà installato se necessario."
+
+msgid "Favorite channels"
+msgstr "Canali preferiti"
 
 #, python-format
 msgid ""
@@ -264,8 +273,14 @@ msgstr "Recenti"
 msgid "Relevance"
 msgstr "Rilevanza"
 
+msgid "Remove channel from favorites"
+msgstr "Rimuovere il canale dai preferiti"
+
 msgid "Remove my rating"
 msgstr "Rimuovere la valutazione"
+
+msgid "Removed from favorites!"
+msgstr "Rimosso dai preferiti."
 
 msgid "Repeat"
 msgstr "Ripetere"
@@ -363,6 +378,13 @@ msgstr "Sottoscrivere questo canale video"
 
 msgid "Subscribed!"
 msgstr "Sottoscritto."
+
+msgid ""
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Non ci sono ancora canali preferiti.\n"
+"Usa il tasto Menu in un elenco di video o di canali per aggiungere un canale."
 
 msgid ""
 "There was an error in creating entry list!\n"
@@ -494,25 +516,3 @@ msgstr "Impostazioni YouTube"
 
 msgid "YouTube starting. Please wait..."
 msgstr "Avvio di YouTube in corso. Attendere..."
-
-msgid "Favorite channels"
-msgstr "Canali preferiti"
-
-msgid ""
-"There are no favorite channels yet.\n"
-"Use the menu button in a video or channel list to add a channel."
-msgstr ""
-"Non ci sono ancora canali preferiti.\n"
-"Usa il tasto Menu in un elenco di video o di canali per aggiungere un canale."
-
-msgid "Add channel to favorites"
-msgstr "Aggiungere il canale ai preferiti"
-
-msgid "Remove channel from favorites"
-msgstr "Rimuovere il canale dai preferiti"
-
-msgid "Added to favorites!"
-msgstr "Aggiunto ai preferiti."
-
-msgid "Removed from favorites!"
-msgstr "Rimosso dai preferiti."

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: enigma2.plugins.mytube\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-13 20:19+0200\n"
+"POT-Creation-Date: 2026-12-22 16:45+0000\n"
 "PO-Revision-Date: 2018-04-13 10:46+0300\n"
 "Last-Translator: Мартин Петков <marto74bg@yahoo.co.uk>\n"
 "Language-Team: Bulgarian\n"
@@ -29,6 +29,12 @@ msgstr ""
 
 msgid "Active video downloads"
 msgstr "Активно изтегляне на видеоклипове"
+
+msgid "Add channel to favorites"
+msgstr "Добавяне на канала в любими"
+
+msgid "Added to favorites!"
+msgstr "Добавено в любими!"
 
 msgid "All"
 msgstr "Всички"
@@ -107,6 +113,9 @@ msgid ""
 "FFmpeg will be used to merge downloaded DASH video and audio files.\n"
 "FFmpeg will be installed if necessary."
 msgstr ""
+
+msgid "Favorite channels"
+msgstr "Любими канали"
 
 #, python-format
 msgid ""
@@ -261,8 +270,14 @@ msgstr "Най-скорошни"
 msgid "Relevance"
 msgstr "Уместност"
 
+msgid "Remove channel from favorites"
+msgstr "Премахване на канала от любими"
+
 msgid "Remove my rating"
 msgstr "Изтриване на моя рейтинг"
+
+msgid "Removed from favorites!"
+msgstr "Премахнато от любими!"
 
 msgid "Repeat"
 msgstr "Повтори"
@@ -359,6 +374,13 @@ msgstr "Абониране за този видео канал"
 
 msgid "Subscribed!"
 msgstr "Абониран!"
+
+msgid ""
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Все още няма любими канали.\n"
+"Използвайте бутона Меню в списък с видеоклипове или канали, за да добавите канал."
 
 msgid ""
 "There was an error in creating entry list!\n"
@@ -485,25 +507,3 @@ msgstr "YouTube настройки"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube се стартира. Моля изчакайте..."
-
-msgid "Favorite channels"
-msgstr "Любими канали"
-
-msgid ""
-"There are no favorite channels yet.\n"
-"Use the menu button in a video or channel list to add a channel."
-msgstr ""
-"Все още няма любими канали.\n"
-"Използвайте бутона Меню в списък с видеоклипове или канали, за да добавите канал."
-
-msgid "Add channel to favorites"
-msgstr "Добавяне на канала в любими"
-
-msgid "Remove channel from favorites"
-msgstr "Премахване на канала от любими"
-
-msgid "Added to favorites!"
-msgstr "Добавено в любими!"
-
-msgid "Removed from favorites!"
-msgstr "Премахнато от любими!"

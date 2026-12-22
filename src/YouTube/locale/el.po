@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Youtube plugin greek translation\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-13 20:19+0200\n"
+"POT-Creation-Date: 2026-12-22 16:45+0000\n"
 "PO-Revision-Date: 2019-11-19 01:16+0200\n"
 "Last-Translator: MCelliot_g <mcelliot_g@hotmail.com>\n"
 "Language-Team: MCelliot_g <mcelliot_g@hotmail.com>\n"
@@ -30,6 +30,12 @@ msgstr ""
 
 msgid "Active video downloads"
 msgstr "Ενεργές μεταφορτώσεις βίντεο"
+
+msgid "Add channel to favorites"
+msgstr "Προσθήκη καναλιού στα αγαπημένα"
+
+msgid "Added to favorites!"
+msgstr "Προστέθηκε στα αγαπημένα!"
 
 msgid "All"
 msgstr "Όλες"
@@ -108,6 +114,9 @@ msgid ""
 "FFmpeg will be used to merge downloaded DASH video and audio files.\n"
 "FFmpeg will be installed if necessary."
 msgstr "Το FFmpeg χρησιμοποιείται για τη συγχώνευση των αρχείων βίντεο και ήχου DASH. Θα γίνει εγκατάσταση του FFmpeg όταν κριθεί απαραίτητο."
+
+msgid "Favorite channels"
+msgstr "Αγαπημένα κανάλια"
 
 #, python-format
 msgid ""
@@ -256,8 +265,14 @@ msgstr "Πρόσφατα"
 msgid "Relevance"
 msgstr "Συνάφεια"
 
+msgid "Remove channel from favorites"
+msgstr "Αφαίρεση καναλιού από τα αγαπημένα"
+
 msgid "Remove my rating"
 msgstr "Αφαίρεση της αξιολόγησής μου"
+
+msgid "Removed from favorites!"
+msgstr "Αφαιρέθηκε από τα αγαπημένα!"
 
 msgid "Repeat"
 msgstr "Επανάληψη"
@@ -352,6 +367,13 @@ msgstr "Εγγραφή σε αυτό το κανάλι"
 
 msgid "Subscribed!"
 msgstr "Εγγεγραμένος!"
+
+msgid ""
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Δεν υπάρχουν ακόμη αγαπημένα κανάλια.\n"
+"Χρησιμοποιήστε το κουμπί Μενού σε μια λίστα βίντεο ή καναλιών για να προσθέσετε ένα κανάλι."
 
 msgid ""
 "There was an error in creating entry list!\n"
@@ -470,25 +492,3 @@ msgstr "Ρυθμίσεις YouTube"
 
 msgid "YouTube starting. Please wait..."
 msgstr "Το YouTube ξεκινά. Παρακαλώ περιμένετε..."
-
-msgid "Favorite channels"
-msgstr "Αγαπημένα κανάλια"
-
-msgid ""
-"There are no favorite channels yet.\n"
-"Use the menu button in a video or channel list to add a channel."
-msgstr ""
-"Δεν υπάρχουν ακόμη αγαπημένα κανάλια.\n"
-"Χρησιμοποιήστε το κουμπί Μενού σε μια λίστα βίντεο ή καναλιών για να προσθέσετε ένα κανάλι."
-
-msgid "Add channel to favorites"
-msgstr "Προσθήκη καναλιού στα αγαπημένα"
-
-msgid "Remove channel from favorites"
-msgstr "Αφαίρεση καναλιού από τα αγαπημένα"
-
-msgid "Added to favorites!"
-msgstr "Προστέθηκε στα αγαπημένα!"
-
-msgid "Removed from favorites!"
-msgstr "Αφαιρέθηκε από τα αγαπημένα!"

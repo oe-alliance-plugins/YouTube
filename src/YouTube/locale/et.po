@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: enigma2.plugins.mytube\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-13 20:19+0200\n"
+"POT-Creation-Date: 2026-12-22 16:45+0000\n"
 "PO-Revision-Date: 2018-11-18 12:37+0200\n"
 "Last-Translator: rimas\n"
 "Language-Team: \n"
@@ -29,6 +29,12 @@ msgstr ""
 
 msgid "Active video downloads"
 msgstr "Aktiivsed allalaadimised"
+
+msgid "Add channel to favorites"
+msgstr "Lisa kanal lemmikutesse"
+
+msgid "Added to favorites!"
+msgstr "Lisatud lemmikutesse!"
 
 msgid "All"
 msgstr "Kõik"
@@ -109,6 +115,9 @@ msgid ""
 msgstr ""
 "Allalaaditud DASH video ja helifailide liitmiseks on vajalik FFmpeg.\n"
 "Vajadusel FFmpeg paigaldatakse."
+
+msgid "Favorite channels"
+msgstr "Lemmikkanalid"
 
 #, python-format
 msgid ""
@@ -263,8 +272,14 @@ msgstr "Uusimad"
 msgid "Relevance"
 msgstr "Tähtsus"
 
+msgid "Remove channel from favorites"
+msgstr "Eemalda kanal lemmikutest"
+
 msgid "Remove my rating"
 msgstr "Eemalda minu hinnang"
+
+msgid "Removed from favorites!"
+msgstr "Eemaldatud lemmikutest!"
 
 msgid "Repeat"
 msgstr "Korda"
@@ -361,6 +376,13 @@ msgstr "Telli see kanal"
 
 msgid "Subscribed!"
 msgstr "Tellitud!"
+
+msgid ""
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Lemmikkanaleid veel pole.\n"
+"Kanali lisamiseks kasuta video- või kanalite loendis menüünuppu."
 
 msgid ""
 "There was an error in creating entry list!\n"
@@ -493,25 +515,3 @@ msgstr "YouTube seadistamine"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube käivitub. Oota..."
-
-msgid "Favorite channels"
-msgstr "Lemmikkanalid"
-
-msgid ""
-"There are no favorite channels yet.\n"
-"Use the menu button in a video or channel list to add a channel."
-msgstr ""
-"Lemmikkanaleid veel pole.\n"
-"Kanali lisamiseks kasuta video- või kanalite loendis menüünuppu."
-
-msgid "Add channel to favorites"
-msgstr "Lisa kanal lemmikutesse"
-
-msgid "Remove channel from favorites"
-msgstr "Eemalda kanal lemmikutest"
-
-msgid "Added to favorites!"
-msgstr "Lisatud lemmikutesse!"
-
-msgid "Removed from favorites!"
-msgstr "Eemaldatud lemmikutest!"

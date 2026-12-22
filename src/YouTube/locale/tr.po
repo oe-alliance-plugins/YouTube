@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: YouTube / enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-13 20:19+0200\n"
+"POT-Creation-Date: 2026-12-22 16:45+0000\n"
 "PO-Revision-Date: 2020-06-12 23:54+0300\n"
 "Last-Translator: audi06_19 <info@dreamosat-forum.com>\n"
 "Language-Team: Turkish\n"
@@ -34,6 +34,12 @@ msgstr ""
 
 msgid "Active video downloads"
 msgstr "Aktif video indirme"
+
+msgid "Add channel to favorites"
+msgstr "Kanalı favorilere ekle"
+
+msgid "Added to favorites!"
+msgstr "Favorilere eklendi!"
 
 msgid "All"
 msgstr "Tümü"
@@ -114,6 +120,9 @@ msgid ""
 msgstr ""
 "FFmpeg, indirilen DASH video ve ses dosyalarını birleştirmek için kullanılacak.\n"
 "Gerekirse FFmpeg kurulacaktır."
+
+msgid "Favorite channels"
+msgstr "Favori kanallar"
 
 #, python-format
 msgid ""
@@ -268,8 +277,14 @@ msgstr "Son"
 msgid "Relevance"
 msgstr "Uygunluk"
 
+msgid "Remove channel from favorites"
+msgstr "Kanalı favorilerden kaldır"
+
 msgid "Remove my rating"
 msgstr "Derecelendirmemi kaldır"
+
+msgid "Removed from favorites!"
+msgstr "Favorilerden kaldırıldı!"
 
 msgid "Repeat"
 msgstr "Tekrar et"
@@ -366,6 +381,13 @@ msgstr "Bu video kanalına abone ol"
 
 msgid "Subscribed!"
 msgstr "Abone olun!"
+
+msgid ""
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Henüz favori kanal yok.\n"
+"Kanal eklemek için bir video veya kanal listesinde Menü tuşunu kullanın."
 
 msgid ""
 "There was an error in creating entry list!\n"
@@ -498,25 +520,3 @@ msgstr "YouTube kurulumu"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube başlıyor. Lütfen bekleyin ..."
-
-msgid "Favorite channels"
-msgstr "Favori kanallar"
-
-msgid ""
-"There are no favorite channels yet.\n"
-"Use the menu button in a video or channel list to add a channel."
-msgstr ""
-"Henüz favori kanal yok.\n"
-"Kanal eklemek için bir video veya kanal listesinde Menü tuşunu kullanın."
-
-msgid "Add channel to favorites"
-msgstr "Kanalı favorilere ekle"
-
-msgid "Remove channel from favorites"
-msgstr "Kanalı favorilerden kaldır"
-
-msgid "Added to favorites!"
-msgstr "Favorilere eklendi!"
-
-msgid "Removed from favorites!"
-msgstr "Favorilerden kaldırıldı!"

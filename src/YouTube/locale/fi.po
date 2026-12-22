@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: YouTube\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-13 20:19+0200\n"
+"POT-Creation-Date: 2026-12-22 16:45+0000\n"
 "PO-Revision-Date: 2022-04-13 19:10+0300\n"
 "Last-Translator: Orlandox\n"
 "Language-Team: Samzam <http://www.world-of-satellite.com>, Orlandox\n"
@@ -29,6 +29,12 @@ msgstr "%.1fMB"
 
 msgid "Active video downloads"
 msgstr "Aktiivisia videolatauksia"
+
+msgid "Add channel to favorites"
+msgstr "Lisää kanava suosikkeihin"
+
+msgid "Added to favorites!"
+msgstr "Lisätty suosikkeihin!"
 
 msgid "All"
 msgstr "Kaikki"
@@ -108,6 +114,9 @@ msgid ""
 msgstr ""
 "FFmpeg:a käytetään yhdistämään ladatut DASH- video- ja äänitiedostot.\n"
 "FFmpeg asennetaan tarvittaessa."
+
+msgid "Favorite channels"
+msgstr "Suosikkikanavat"
 
 #, python-format
 msgid ""
@@ -260,8 +269,14 @@ msgstr "Viimeisimmät"
 msgid "Relevance"
 msgstr "Vastaavuus"
 
+msgid "Remove channel from favorites"
+msgstr "Poista kanava suosikeista"
+
 msgid "Remove my rating"
 msgstr "Poista arvosteluni"
+
+msgid "Removed from favorites!"
+msgstr "Poistettu suosikeista!"
 
 msgid "Repeat"
 msgstr "Toista uudelleen"
@@ -359,6 +374,13 @@ msgstr "Seuraa tätä videokanavaa"
 
 msgid "Subscribed!"
 msgstr "Seurattu!"
+
+msgid ""
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Suosikkikanavia ei ole vielä.\n"
+"Lisää kanava video- tai kanavaluettelossa Valikko-painikkeella."
 
 msgid ""
 "There was an error in creating entry list!\n"
@@ -490,25 +512,3 @@ msgstr "YouTube asetukset"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube käynnistyy. Odota..."
-
-msgid "Favorite channels"
-msgstr "Suosikkikanavat"
-
-msgid ""
-"There are no favorite channels yet.\n"
-"Use the menu button in a video or channel list to add a channel."
-msgstr ""
-"Suosikkikanavia ei ole vielä.\n"
-"Lisää kanava video- tai kanavaluettelossa Valikko-painikkeella."
-
-msgid "Add channel to favorites"
-msgstr "Lisää kanava suosikkeihin"
-
-msgid "Remove channel from favorites"
-msgstr "Poista kanava suosikeista"
-
-msgid "Added to favorites!"
-msgstr "Lisätty suosikkeihin!"
-
-msgid "Removed from favorites!"
-msgstr "Poistettu suosikeista!"

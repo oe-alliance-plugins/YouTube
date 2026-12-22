@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Taapat/Rob\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-13 20:19+0200\n"
+"POT-Creation-Date: 2026-12-22 16:45+0000\n"
 "PO-Revision-Date: 2019-09-16 14:28+0200\n"
 "Last-Translator: Frenske <voorzitter@openpli.org>\n"
 "Language-Team: LL@li.org\n"
@@ -29,6 +29,12 @@ msgstr ""
 
 msgid "Active video downloads"
 msgstr "Actieve videodownloads"
+
+msgid "Add channel to favorites"
+msgstr "Kanaal toevoegen aan favorieten"
+
+msgid "Added to favorites!"
+msgstr "Toegevoegd aan favorieten!"
 
 msgid "All"
 msgstr "Alle"
@@ -107,6 +113,9 @@ msgid ""
 "FFmpeg will be used to merge downloaded DASH video and audio files.\n"
 "FFmpeg will be installed if necessary."
 msgstr "Indien geactiveerd, dan zal FFmpeg worden gebruikt om gedownloade DASH video- en audiobestanden samen te voegen. Indien noodzakelijk, dan zal FFmpeg geïnstalleerd worden."
+
+msgid "Favorite channels"
+msgstr "Favoriete kanalen"
 
 #, python-format
 msgid ""
@@ -257,8 +266,14 @@ msgstr "Recent"
 msgid "Relevance"
 msgstr "Overeenkomst"
 
+msgid "Remove channel from favorites"
+msgstr "Kanaal verwijderen uit favorieten"
+
 msgid "Remove my rating"
 msgstr "Verwijder mijn waardering"
+
+msgid "Removed from favorites!"
+msgstr "Verwijderd uit favorieten!"
 
 msgid "Repeat"
 msgstr "Herhaal"
@@ -355,6 +370,13 @@ msgstr "Schrijf in op dit videokanaal"
 
 msgid "Subscribed!"
 msgstr "Ingeschreven!"
+
+msgid ""
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Er zijn nog geen favoriete kanalen.\n"
+"Gebruik de menuknop in een video- of kanalenlijst om een kanaal toe te voegen."
 
 msgid ""
 "There was an error in creating entry list!\n"
@@ -483,25 +505,3 @@ msgstr "YouTube instellingen"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube is aan het starten. Even wachten..."
-
-msgid "Favorite channels"
-msgstr "Favoriete kanalen"
-
-msgid ""
-"There are no favorite channels yet.\n"
-"Use the menu button in a video or channel list to add a channel."
-msgstr ""
-"Er zijn nog geen favoriete kanalen.\n"
-"Gebruik de menuknop in een video- of kanalenlijst om een kanaal toe te voegen."
-
-msgid "Add channel to favorites"
-msgstr "Kanaal toevoegen aan favorieten"
-
-msgid "Remove channel from favorites"
-msgstr "Kanaal verwijderen uit favorieten"
-
-msgid "Added to favorites!"
-msgstr "Toegevoegd aan favorieten!"
-
-msgid "Removed from favorites!"
-msgstr "Verwijderd uit favorieten!"

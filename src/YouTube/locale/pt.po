@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Youtube plugin for Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-13 20:19+0200\n"
+"POT-Creation-Date: 2026-12-22 16:45+0000\n"
 "PO-Revision-Date: 2018-11-19 00:44+0000\n"
 "Last-Translator: nunigaia\n"
 "Language-Team: BH Team\n"
@@ -36,6 +36,12 @@ msgstr ""
 
 msgid "Active video downloads"
 msgstr "Descargas de vídeos activas"
+
+msgid "Add channel to favorites"
+msgstr "Adicionar canal aos favoritos"
+
+msgid "Added to favorites!"
+msgstr "Adicionado aos favoritos!"
 
 msgid "All"
 msgstr "Tudo"
@@ -116,6 +122,9 @@ msgid ""
 msgstr ""
 "FFmpeg será usado para misturar arquivos de vídeo e áudio DASH descarregados.\n"
 "Se for necessário FFmpeg será instalado."
+
+msgid "Favorite channels"
+msgstr "Canais favoritos"
 
 #, python-format
 msgid ""
@@ -270,8 +279,14 @@ msgstr "Recente"
 msgid "Relevance"
 msgstr "Relevância"
 
+msgid "Remove channel from favorites"
+msgstr "Remover canal dos favoritos"
+
 msgid "Remove my rating"
 msgstr "Remover a minha classificação"
+
+msgid "Removed from favorites!"
+msgstr "Removido dos favoritos!"
 
 msgid "Repeat"
 msgstr "Repetir"
@@ -368,6 +383,13 @@ msgstr "Subscreva este canal de vídeo"
 
 msgid "Subscribed!"
 msgstr "Subscrito!"
+
+msgid ""
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Ainda não há canais favoritos.\n"
+"Use o botão Menu numa lista de vídeos ou de canais para adicionar um canal."
 
 msgid ""
 "There was an error in creating entry list!\n"
@@ -500,25 +522,3 @@ msgstr "Definição do YouTube"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube a iniciar. Por favor aguarde..."
-
-msgid "Favorite channels"
-msgstr "Canais favoritos"
-
-msgid ""
-"There are no favorite channels yet.\n"
-"Use the menu button in a video or channel list to add a channel."
-msgstr ""
-"Ainda não há canais favoritos.\n"
-"Use o botão Menu numa lista de vídeos ou de canais para adicionar um canal."
-
-msgid "Add channel to favorites"
-msgstr "Adicionar canal aos favoritos"
-
-msgid "Remove channel from favorites"
-msgstr "Remover canal dos favoritos"
-
-msgid "Added to favorites!"
-msgstr "Adicionado aos favoritos!"
-
-msgid "Removed from favorites!"
-msgstr "Removido dos favoritos!"

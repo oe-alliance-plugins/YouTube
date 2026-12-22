@@ -1,6 +1,22 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the YouTube package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
+#, fuzzy
 msgid ""
 msgstr ""
+"Project-Id-Version: YouTube\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 16:45+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
 #, python-format
 msgid "  (%d-%d of %d)"
@@ -17,6 +33,12 @@ msgid "%.1fMB"
 msgstr ""
 
 msgid "Active video downloads"
+msgstr ""
+
+msgid "Add channel to favorites"
+msgstr ""
+
+msgid "Added to favorites!"
 msgstr ""
 
 msgid "All"
@@ -94,6 +116,9 @@ msgstr ""
 msgid ""
 "FFmpeg will be used to merge downloaded DASH video and audio files.\n"
 "FFmpeg will be installed if necessary."
+msgstr ""
+
+msgid "Favorite channels"
 msgstr ""
 
 #, python-format
@@ -241,7 +266,13 @@ msgstr ""
 msgid "Relevance"
 msgstr ""
 
+msgid "Remove channel from favorites"
+msgstr ""
+
 msgid "Remove my rating"
+msgstr ""
+
+msgid "Removed from favorites!"
 msgstr ""
 
 msgid "Repeat"
@@ -333,6 +364,11 @@ msgid "Subscribe this video channel"
 msgstr ""
 
 msgid "Subscribed!"
+msgstr ""
+
+msgid ""
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
 msgstr ""
 
 msgid ""
@@ -447,24 +483,4 @@ msgid "YouTube setup"
 msgstr ""
 
 msgid "YouTube starting. Please wait..."
-msgstr ""
-
-msgid "Favorite channels"
-msgstr ""
-
-msgid ""
-"There are no favorite channels yet.\n"
-"Use the menu button in a video or channel list to add a channel."
-msgstr ""
-
-msgid "Add channel to favorites"
-msgstr ""
-
-msgid "Remove channel from favorites"
-msgstr ""
-
-msgid "Added to favorites!"
-msgstr ""
-
-msgid "Removed from favorites!"
 msgstr ""

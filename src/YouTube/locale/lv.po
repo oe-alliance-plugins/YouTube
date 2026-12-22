@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tuxbox-enigma 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-13 20:19+0200\n"
+"POT-Creation-Date: 2026-12-22 16:45+0000\n"
 "PO-Revision-Date: 2015-06-25 00:44+0300\n"
 "Last-Translator: Tapat <taapat@gmail.com>\n"
 "Language-Team: Taapat <taapat@gmail.com>\n"
@@ -30,6 +30,12 @@ msgstr "%.1fMB"
 
 msgid "Active video downloads"
 msgstr "Aktīvās video lejupielādes"
+
+msgid "Add channel to favorites"
+msgstr "Pievienot kanālu izlasei"
+
+msgid "Added to favorites!"
+msgstr "Pievienots izlasei!"
 
 msgid "All"
 msgstr "Visas"
@@ -109,6 +115,9 @@ msgid ""
 msgstr ""
 "Tiks lietots FFmpeg lai apvienotu lejupielādētos DASH video and audio failus.\n"
 "Ja nepieciešams, FFmpeg tiks uzstādīts."
+
+msgid "Favorite channels"
+msgstr "Izlases kanāli"
 
 #, python-format
 msgid ""
@@ -263,8 +272,14 @@ msgstr "Jaunākie"
 msgid "Relevance"
 msgstr "Atbilstības"
 
+msgid "Remove channel from favorites"
+msgstr "Noņemt kanālu no izlases"
+
 msgid "Remove my rating"
 msgstr "Dzēst manu vērtējumu"
+
+msgid "Removed from favorites!"
+msgstr "Noņemts no izlases!"
 
 msgid "Repeat"
 msgstr "Atkārtot"
@@ -362,6 +377,13 @@ msgstr "Abonēt šī video kanālu"
 
 msgid "Subscribed!"
 msgstr "Abonēts!"
+
+msgid ""
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Izlases kanālu vēl nav.\n"
+"Lai pievienotu kanālu, video vai kanālu sarakstā izmantojiet pogu Izvēlne."
 
 msgid ""
 "There was an error in creating entry list!\n"
@@ -493,25 +515,3 @@ msgstr "YouTube iestatījumi"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube startējas. Lūdzu uzgaidiet..."
-
-msgid "Favorite channels"
-msgstr "Izlases kanāli"
-
-msgid ""
-"There are no favorite channels yet.\n"
-"Use the menu button in a video or channel list to add a channel."
-msgstr ""
-"Izlases kanālu vēl nav.\n"
-"Lai pievienotu kanālu, video vai kanālu sarakstā izmantojiet pogu Izvēlne."
-
-msgid "Add channel to favorites"
-msgstr "Pievienot kanālu izlasei"
-
-msgid "Remove channel from favorites"
-msgstr "Noņemt kanālu no izlases"
-
-msgid "Added to favorites!"
-msgstr "Pievienots izlasei!"
-
-msgid "Removed from favorites!"
-msgstr "Noņemts no izlases!"

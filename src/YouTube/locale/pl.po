@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-13 20:19+0200\n"
+"POT-Creation-Date: 2026-12-22 16:45+0000\n"
 "PO-Revision-Date: 2020-11-03 23:02+0300\n"
 "Last-Translator: PrinceNorris\n"
 "Language-Team: \n"
@@ -28,6 +28,12 @@ msgstr "%.1fMB"
 
 msgid "Active video downloads"
 msgstr "Aktualnie pobierane filmy"
+
+msgid "Add channel to favorites"
+msgstr "Dodaj kanał do ulubionych"
+
+msgid "Added to favorites!"
+msgstr "Dodano do ulubionych!"
 
 msgid "All"
 msgstr "Wszystko"
@@ -107,6 +113,9 @@ msgid ""
 msgstr ""
 "FFmpeg zostanie użyty do scalenia pobranych plików wideo i audio DASH.\n"
 "W razie potrzeby FFmpeg zostanie zainstalowany."
+
+msgid "Favorite channels"
+msgstr "Ulubione kanały"
 
 #, python-format
 msgid ""
@@ -261,8 +270,14 @@ msgstr "Na czasie"
 msgid "Relevance"
 msgstr "Trafność"
 
+msgid "Remove channel from favorites"
+msgstr "Usuń kanał z ulubionych"
+
 msgid "Remove my rating"
 msgstr "Usuń moją ocenę"
+
+msgid "Removed from favorites!"
+msgstr "Usunięto z ulubionych!"
 
 msgid "Repeat"
 msgstr "Powtórz"
@@ -360,6 +375,13 @@ msgstr "Subskrybuj ten kanał"
 
 msgid "Subscribed!"
 msgstr "Subskrybujesz!"
+
+msgid ""
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Nie ma jeszcze ulubionych kanałów.\n"
+"Użyj przycisku Menu na liście filmów lub kanałów, aby dodać kanał."
 
 msgid ""
 "There was an error in creating entry list!\n"
@@ -491,25 +513,3 @@ msgstr "Konfiguracja YouTube"
 
 msgid "YouTube starting. Please wait..."
 msgstr "Uruchamianie YouTube. Proszę czekać..."
-
-msgid "Favorite channels"
-msgstr "Ulubione kanały"
-
-msgid ""
-"There are no favorite channels yet.\n"
-"Use the menu button in a video or channel list to add a channel."
-msgstr ""
-"Nie ma jeszcze ulubionych kanałów.\n"
-"Użyj przycisku Menu na liście filmów lub kanałów, aby dodać kanał."
-
-msgid "Add channel to favorites"
-msgstr "Dodaj kanał do ulubionych"
-
-msgid "Remove channel from favorites"
-msgstr "Usuń kanał z ulubionych"
-
-msgid "Added to favorites!"
-msgstr "Dodano do ulubionych!"
-
-msgid "Removed from favorites!"
-msgstr "Usunięto z ulubionych!"
