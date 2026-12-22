@@ -56,6 +56,12 @@ class Session:
 	def seek(self):
 		return self
 
+	def info(self):
+		return self
+
+	def getInfoString(self, number):
+		return 'error %d' % number
+
 	def getPlayPosition(self):
 		return self.position
 
@@ -114,7 +120,7 @@ def player():
 		'MoviePlayer': MoviePlayer, 'eTimer': Timer, 'eServiceReference': Reference, 'iPlayableService': Events,
 		'ServiceEventTracker': lambda screen, eventmap: events.update(eventmap), 'InfoBar': type('I', (), {'instance': None}),
 		'config': Config, 'SUBURI': SUBURI, '_': lambda text: text, 'ChoiceBox': None, 'MessageBox': None,
-		'load_positions': list, 'service_type': lambda url: 5002 if SUBURI in url else 4097}
+		'iServiceInformation': type('S', (), {'sUser': 100}), 'load_positions': list, 'service_type': lambda url: 5002 if SUBURI in url else 4097}
 	exec(compile(tree, UI, 'exec'), names)
 
 	def open_player(url, saved=None, **kwargs):

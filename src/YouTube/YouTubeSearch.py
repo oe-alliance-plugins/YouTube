@@ -22,6 +22,7 @@ from Components.Sources.StaticText import StaticText
 from . import _, screenwidth, svg_skin
 from .compat import compat_quote
 from .compat import compat_urlopen
+from .YouTubeLog import log as print
 
 
 # Workaround to keep compatibility broken with changes in new images

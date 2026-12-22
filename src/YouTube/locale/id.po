@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Youtube\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 15:56+0100\n"
+"POT-Creation-Date: 2026-12-22 16:27+0100\n"
 "PO-Revision-Date: 2021-03-16 17:56+0100\n"
 "Last-Translator: LinuxSTV\n"
 "Language-Team: \n"
@@ -88,6 +88,9 @@ msgstr "Kontainer file video gabungan. MKV dan MP4 dapat diputar di PC, TV, dan 
 
 msgid "Created date"
 msgstr "Tanggal dibuat"
+
+msgid "Debug log:"
+msgstr ""
 
 msgid "Default"
 msgstr "Bawaan"
@@ -486,6 +489,10 @@ msgstr ""
 msgid "Title"
 msgstr "Judul"
 
+#, python-format
+msgid "To file %s"
+msgstr ""
+
 #, fuzzy
 msgid ""
 "To log in, open the Google home page in a web browser and enter the code!\n"
@@ -502,6 +509,9 @@ msgstr ""
 "Untuk menyatukan berkas yg diunduh, FFmpeg akan dipasang.\n"
 "FFmpeg bisa memerlukan ruang penyimpanan yg banyak!\n"
 "Apakah anda ingin lanjut?"
+
+msgid "To the enigma2 log"
+msgstr ""
 
 msgid "Top rated"
 msgstr "Rating tertinggi"
@@ -568,6 +578,11 @@ msgstr "Ketika berhenti memutar video:"
 
 msgid "When video ends:"
 msgstr "Ketika video berakhir:"
+
+msgid ""
+"Where the plugin writes its messages, e.g. for an error report.\n"
+"Keys and your IP address are masked. A file over 2 MB is renamed to <file>.1."
+msgstr ""
 
 msgid ""
 "Which audio track to play when a video has several.\n"

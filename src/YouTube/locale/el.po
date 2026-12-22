@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Youtube plugin greek translation\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 15:56+0100\n"
+"POT-Creation-Date: 2026-12-22 16:27+0100\n"
 "PO-Revision-Date: 2019-11-19 01:16+0200\n"
 "Last-Translator: MCelliot_g <mcelliot_g@hotmail.com>\n"
 "Language-Team: MCelliot_g <mcelliot_g@hotmail.com>\n"
@@ -89,6 +89,9 @@ msgstr "Μορφή του συγχωνευμένου αρχείου βίντεο
 
 msgid "Created date"
 msgstr "Ημερομηνία δημιουργίας"
+
+msgid "Debug log:"
+msgstr ""
 
 msgid "Default"
 msgstr ""
@@ -472,6 +475,10 @@ msgstr ""
 msgid "Title"
 msgstr "Τίτλος"
 
+#, python-format
+msgid "To file %s"
+msgstr ""
+
 #, fuzzy
 msgid ""
 "To log in, open the Google home page in a web browser and enter the code!\n"
@@ -483,6 +490,9 @@ msgid ""
 "FFmpeg can take a lot of space!\n"
 "Do you want to continue?"
 msgstr "Για τη συγχώνευση των ληφθέντων αρχείων πρέπει να γίνει εγκατάσταση του FFmpeg, το οποίο καταλαμβάνει πολύ αποθηκευτικό χώρο. Θέλετε να προχωρήσετε στην εγκατάσταση του FFmpeg;"
+
+msgid "To the enigma2 log"
+msgstr ""
 
 msgid "Top rated"
 msgstr "Κορυφαίας βαθμολογίας"
@@ -549,6 +559,11 @@ msgstr "Όταν η αναπαραγωγή σταματήσει"
 
 msgid "When video ends:"
 msgstr "Όταν το βίντεο τελειώσει"
+
+msgid ""
+"Where the plugin writes its messages, e.g. for an error report.\n"
+"Keys and your IP address are masked. A file over 2 MB is renamed to <file>.1."
+msgstr ""
 
 msgid ""
 "Which audio track to play when a video has several.\n"

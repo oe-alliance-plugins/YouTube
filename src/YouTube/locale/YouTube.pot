@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: YouTube\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 15:56+0100\n"
+"POT-Creation-Date: 2026-12-22 16:27+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -91,6 +91,9 @@ msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV a
 msgstr ""
 
 msgid "Created date"
+msgstr ""
+
+msgid "Debug log:"
 msgstr ""
 
 msgid "Default"
@@ -453,6 +456,10 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
+#, python-format
+msgid "To file %s"
+msgstr ""
+
 msgid ""
 "To log in, open the Google home page in a web browser and enter the code!\n"
 "Do you have Internet access on another device now, so that we can continue?"
@@ -462,6 +469,9 @@ msgid ""
 "To merge downloaded files FFmpeg will be installed.\n"
 "FFmpeg can take a lot of space!\n"
 "Do you want to continue?"
+msgstr ""
+
+msgid "To the enigma2 log"
 msgstr ""
 
 msgid "Top rated"
@@ -525,6 +535,11 @@ msgid "When playback stops:"
 msgstr ""
 
 msgid "When video ends:"
+msgstr ""
+
+msgid ""
+"Where the plugin writes its messages, e.g. for an error report.\n"
+"Keys and your IP address are masked. A file over 2 MB is renamed to <file>.1."
 msgstr ""
 
 msgid ""

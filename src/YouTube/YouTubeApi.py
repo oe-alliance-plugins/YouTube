@@ -10,6 +10,8 @@ from .compat import compat_Request
 from .compat import compat_HTTPError
 from .compat import compat_URLError
 from .OAuth import OAuth, API_KEY
+from .YouTubeLog import add_secret
+from .YouTubeLog import log as print
 
 
 API_URL = 'https://www.googleapis.com/youtube/v3/'
@@ -18,6 +20,7 @@ API_URL = 'https://www.googleapis.com/youtube/v3/'
 class YouTubeApi(object):
 	def __init__(self, refresh_token):
 		self.refresh_token = refresh_token
+		add_secret(refresh_token)
 		self.access_token = None
 		self.token_type = None
 		self.expires_at = 0
@@ -26,6 +29,7 @@ class YouTubeApi(object):
 
 	def renew_access_token(self):
 		self.access_token, self.token_type, expires_in = OAuth().get_access_token(self.refresh_token)
+		add_secret(self.access_token)
 		self.expires_at = time() + expires_in - 60
 
 	def is_auth(self):

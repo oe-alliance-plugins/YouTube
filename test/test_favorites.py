@@ -5,9 +5,9 @@ import sys
 import tempfile
 import unittest
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'YouTube'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src'))
 
-from YouTubeFavorites import YouTubeFavorites, channel_id, uploads_id  # noqa: E402
+from YouTube.YouTubeFavorites import YouTubeFavorites, channel_id, uploads_id  # noqa: E402
 
 A = 'a' * 22
 B = 'b' * 22

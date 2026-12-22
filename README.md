@@ -34,6 +34,8 @@ Search and watch YouTube videos and manage your YouTube account - all on your En
   video id are sent)
 - Live streams into the bouquet "YouTube" through streamlinksrv
 - Download videos, merged with FFmpeg into MKV, MP4 or TS
+- Log for error reports: into the enigma2 log or a file of its own, keys and
+  the IP address are masked
 
 Package: `enigma2-plugin-extensions-youtube`
 

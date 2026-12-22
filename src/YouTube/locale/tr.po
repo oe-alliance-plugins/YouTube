@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: YouTube / enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 15:56+0100\n"
+"POT-Creation-Date: 2026-12-22 16:27+0100\n"
 "PO-Revision-Date: 2020-06-12 23:54+0300\n"
 "Last-Translator: audi06_19 <info@dreamosat-forum.com>\n"
 "Language-Team: Turkish\n"
@@ -93,6 +93,9 @@ msgstr "Birleştirilmiş video dosyasının kapsayıcısı. MKV ve MP4 bilgisaya
 
 msgid "Created date"
 msgstr "Oluşturma tarihi"
+
+msgid "Debug log:"
+msgstr ""
 
 msgid "Default"
 msgstr "Varsayılan"
@@ -488,6 +491,10 @@ msgstr ""
 msgid "Title"
 msgstr "Başlık"
 
+#, python-format
+msgid "To file %s"
+msgstr ""
+
 #, fuzzy
 msgid ""
 "To log in, open the Google home page in a web browser and enter the code!\n"
@@ -504,6 +511,9 @@ msgstr ""
 "İndirilen dosyaları birleştirmek için FFmpeg yüklenecek.\n"
 "FFmpeg çok yer kaplayabilir!\n"
 "Devam etmek istiyor musun?"
+
+msgid "To the enigma2 log"
+msgstr ""
 
 msgid "Top rated"
 msgstr "Yüksek oy alanlar"
@@ -570,6 +580,11 @@ msgstr "Oynatma durduğunda:"
 
 msgid "When video ends:"
 msgstr "Video bittiğinde:"
+
+msgid ""
+"Where the plugin writes its messages, e.g. for an error report.\n"
+"Keys and your IP address are masked. A file over 2 MB is renamed to <file>.1."
+msgstr ""
 
 msgid ""
 "Which audio track to play when a video has several.\n"

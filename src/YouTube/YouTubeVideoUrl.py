@@ -20,6 +20,7 @@ from .compat import compat_urlopen
 from .compat import compat_URLError
 from .compat import SUBURI
 from .jsinterp import JSInterpreter
+from .YouTubeLog import log as print
 
 
 # YouTube serves none of the old webm, 3D and flv itags any more; AV1 and

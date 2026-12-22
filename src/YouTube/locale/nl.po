@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Taapat/Rob\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 15:56+0100\n"
+"POT-Creation-Date: 2026-12-22 16:27+0100\n"
 "PO-Revision-Date: 2019-09-16 14:28+0200\n"
 "Last-Translator: Frenske <voorzitter@openpli.org>\n"
 "Language-Team: LL@li.org\n"
@@ -89,6 +89,9 @@ msgstr "Container van het samengevoegde videobestand. MKV en MP4 spelen af op pc
 
 msgid "Created date"
 msgstr "Gemaakt op"
+
+msgid "Debug log:"
+msgstr ""
 
 msgid "Default"
 msgstr ""
@@ -478,6 +481,10 @@ msgstr ""
 msgid "Title"
 msgstr "Titel"
 
+#, python-format
+msgid "To file %s"
+msgstr ""
+
 #, fuzzy
 msgid ""
 "To log in, open the Google home page in a web browser and enter the code!\n"
@@ -492,6 +499,9 @@ msgstr ""
 "Om gedownloade bestanden samen te voegen wordt FFmpeg geïnstalleerd.\n"
 "FFmpeg kan echter veel ruimte innemen!\n"
 "Wilt u toch doorgaan?"
+
+msgid "To the enigma2 log"
+msgstr ""
 
 msgid "Top rated"
 msgstr "Hoogste waarderingen"
@@ -558,6 +568,11 @@ msgstr "Als de weergave is gestopt ..."
 
 msgid "When video ends:"
 msgstr "Indien de video afgelopen is ..."
+
+msgid ""
+"Where the plugin writes its messages, e.g. for an error report.\n"
+"Keys and your IP address are masked. A file over 2 MB is renamed to <file>.1."
+msgstr ""
 
 msgid ""
 "Which audio track to play when a video has several.\n"

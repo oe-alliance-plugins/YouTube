@@ -3,6 +3,8 @@ from __future__ import print_function
 from sys import version_info
 from threading import Thread
 
+from .YouTubeLog import log as print
+
 try:
 	import ssl
 	# Only a fallback after CERTIFICATE_VERIFY_FAILED (urlopen_checked): many

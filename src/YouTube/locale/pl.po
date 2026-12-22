@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 15:56+0100\n"
+"POT-Creation-Date: 2026-12-22 16:27+0100\n"
 "PO-Revision-Date: 2020-11-03 23:02+0300\n"
 "Last-Translator: PrinceNorris\n"
 "Language-Team: \n"
@@ -86,6 +86,9 @@ msgstr "Kontener scalonego pliku wideo. MKV i MP4 można odtworzyć na komputerz
 
 msgid "Created date"
 msgstr "Data utworzenia"
+
+msgid "Debug log:"
+msgstr ""
 
 msgid "Default"
 msgstr "Domyślny"
@@ -484,6 +487,10 @@ msgstr ""
 msgid "Title"
 msgstr "Tytuł"
 
+#, python-format
+msgid "To file %s"
+msgstr ""
+
 #, fuzzy
 msgid ""
 "To log in, open the Google home page in a web browser and enter the code!\n"
@@ -500,6 +507,9 @@ msgstr ""
 "Aby scalić pobrane pliki, zostanie zainstalowany FFmpeg.\n"
 "FFmpeg może zająć dużo miejsca!\n"
 "Czy chcesz kontynuować?"
+
+msgid "To the enigma2 log"
+msgstr ""
 
 msgid "Top rated"
 msgstr "Najwyżej oceniane"
@@ -566,6 +576,11 @@ msgstr "Po zatrzymaniu odtwarzania:"
 
 msgid "When video ends:"
 msgstr "Kiedy film się skończy:"
+
+msgid ""
+"Where the plugin writes its messages, e.g. for an error report.\n"
+"Keys and your IP address are masked. A file over 2 MB is renamed to <file>.1."
+msgstr ""
 
 msgid ""
 "Which audio track to play when a video has several.\n"

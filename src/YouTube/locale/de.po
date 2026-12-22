@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Youtube\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 15:56+0100\n"
+"POT-Creation-Date: 2026-12-22 16:27+0100\n"
 "PO-Revision-Date: 2023-08-23 20:18+0200\n"
 "Last-Translator: Masta2002\n"
 "Language-Team: OpenPlus <open-plus.es>\n"
@@ -87,6 +87,9 @@ msgstr "Container der zusammengeführten Videodatei. MKV und MP4 lassen sich auf
 
 msgid "Created date"
 msgstr "Erstelldatum"
+
+msgid "Debug log:"
+msgstr "Debug-Log:"
 
 msgid "Default"
 msgstr "Standard"
@@ -471,6 +474,10 @@ msgstr "Dieser Livestream ist bereits im Bouquet."
 msgid "Title"
 msgstr "Titel"
 
+#, python-format
+msgid "To file %s"
+msgstr "In die Datei %s"
+
 msgid ""
 "To log in, open the Google home page in a web browser and enter the code!\n"
 "Do you have Internet access on another device now, so that we can continue?"
@@ -486,6 +493,9 @@ msgstr ""
 "Um heruntergeladene Dateien zusammenzuführen, wird FFmpeg installiert.\n"
 "FFmpeg kann viel Platz beanspruchen!\n"
 "Möchten Sie fortfahren?"
+
+msgid "To the enigma2 log"
+msgstr "Ins enigma2-Log"
 
 msgid "Top rated"
 msgstr "Positiv bewertete Videos"
@@ -549,6 +559,13 @@ msgstr "Wenn die Wiedergabe stoppt:"
 
 msgid "When video ends:"
 msgstr "Wenn Videoende erreicht ist:"
+
+msgid ""
+"Where the plugin writes its messages, e.g. for an error report.\n"
+"Keys and your IP address are masked. A file over 2 MB is renamed to <file>.1."
+msgstr ""
+"Wohin das Plugin seine Meldungen schreibt, z. B. für einen Fehlerbericht.\n"
+"Schlüssel und die eigene IP-Adresse werden unkenntlich gemacht. Eine Datei über 2 MB wird in <Datei>.1 umbenannt."
 
 msgid ""
 "Which audio track to play when a video has several.\n"

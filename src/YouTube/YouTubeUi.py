@@ -4,13 +4,14 @@ from __future__ import print_function
 
 import io
 import os
+import sys
 import tempfile
 from ast import literal_eval
 from copy import copy
 from re import match
 from threading import Thread
 
-from enigma import eServiceReference, eTimer, iPlayableService
+from enigma import eServiceReference, eTimer, iPlayableService, iServiceInformation
 from Components.ActionMap import ActionMap
 from Components.config import config, configfile, ConfigDirectory, ConfigSelection, \
 	ConfigSet, ConfigSubDict, ConfigSubsection, ConfigText, ConfigYesNo
@@ -38,8 +39,10 @@ from twisted.internet import reactor
 from .compat import compat_urlretrieve
 from .compat import SUBURI
 from .YouTubeFavorites import YouTubeFavorites, channel_id, uploads_id
+from .YouTubeLog import CONSOLE, LOG_FILES
+from .YouTubeLog import log as print
 
-from . import _, screenwidth, svg_skin
+from . import __version__, _, screenwidth, svg_skin
 from . import ngettext
 
 
@@ -117,6 +120,8 @@ config.plugins.YouTube.onMovieStop = ConfigSelection(default='ask', choices=[
 	('ask', _('Ask user')), ('quit', _('Return to list'))])
 config.plugins.YouTube.sponsorBlock = ConfigYesNo(default=False)
 config.plugins.YouTube.login = ConfigYesNo(default=False)
+config.plugins.YouTube.logTarget = ConfigSelection(default=CONSOLE, choices=[
+	('', _('No')), (CONSOLE, _('To the enigma2 log'))] + [(log_file, _('To file %s') % log_file) for log_file in LOG_FILES])
 config.plugins.YouTube.downloadDir = ConfigDirectory(default=resolveFilename(SCOPE_HDD))
 config.plugins.YouTube.useDashMP4 = ConfigYesNo(default=True)
 config.plugins.YouTube.channelVideos = ConfigSelection(default='all', choices=[
@@ -164,6 +169,53 @@ def is_temp_file(image):
 def has_serviceapp():
 	""" ServiceApp brings the exteplayer3 and gstplayer services """
 	return any('ServiceApp' in p.path for p in plugins.getPlugins(where=PluginDescriptor.WHERE_MENU))
+
+
+def player_version(name):
+	""" Version of EXTEPLAYER3 or GSTPLAYER (gstplayer2) as ServiceApp found it,
+	0 for an old ServiceApp or player, which do not tell it """
+	try:
+		from Plugins.SystemPlugins.ServiceApp import plugin
+		return int(getattr(plugin, name + '_CAPS').get('version', 0))
+	except (ImportError, AttributeError, ValueError):
+		return 0
+
+
+def read_text(*names):
+	""" Text of the first file which is there and not empty """
+	for name in names:
+		try:
+			with io.open(name, encoding='utf-8', errors='replace') as f:
+				text = f.read().strip()
+		except (IOError, OSError):
+			continue
+		if text:
+			return text
+	return ''
+
+
+def box_and_image():
+	""" From enigma.info (OE-Alliance images), else from the older places """
+	info = dict(line.split('=', 1) for line in read_text('/usr/lib/enigma.info').splitlines() if '=' in line)
+	info = dict((key, value.strip('\'"')) for key, value in info.items())
+	model = info.get('machinebuild') or read_text('/proc/stb/info/vumodel', '/proc/stb/info/hwmodel',
+		'/proc/stb/info/gbmodel', '/proc/stb/info/boxtype', '/proc/stb/info/model')
+	image = ' '.join(info.get(key, '') for key in ('displaydistro', 'imageversion', 'imagebuild')).strip()
+	if not image:
+		image = (read_text('/etc/issue').splitlines() or [''])[0]
+		image = image.replace('\\n', '').replace('\\l', '').replace('Welcome to ', '').strip()
+	return model or '?', image or '?'
+
+
+def log_start():
+	""" What an error report needs to know, once per start of the plugin """
+	settings = config.plugins.YouTube
+	print('[YouTube] Version %s, %s, %s, Python %s' % ((__version__,) + box_and_image() + (sys.version.split()[0],)))
+	print('[YouTube] ServiceApp: %s, exteplayer3: %s, gstplayer2: %s' % (
+		has_serviceapp(), player_version('EXTEPLAYER3') or '-', player_version('GSTPLAYER') or '-'))
+	print('[YouTube] Settings: ' + ', '.join('%s=%s' % (name, getattr(settings, name).value) for name in (
+		'player', 'maxResolution', 'useDashMP4', 'audioLanguage', 'searchLanguage', 'searchRegion', 'onMovieEof',
+		'sponsorBlock', 'login')))
 
 
 def has_ffmpeg():
@@ -241,7 +293,7 @@ class YouTubePlayer(MoviePlayer):
 				iPlayableService.evStart: self.__serviceStart,
 				iPlayableService.evVideoSizeChanged: self.__videoStart,  # On exteplayer evStart not working
 				iPlayableService.evTuneFailed: self.playFallback,
-				iPlayableService.evUser + 12: self.playFallback})  # Error message of the player
+				iPlayableService.evUser + 12: self.__playerError})  # Error message of the player
 		self.servicelist = InfoBar.instance and InfoBar.instance.servicelist
 		self.started = False
 		self.is_live = current[5] == _('Live broadcast')
@@ -284,6 +336,12 @@ class YouTubePlayer(MoviePlayer):
 				thread.start()
 				self.skipTimer.start(1000, False)
 
+	def __playerError(self):
+		service = self.session.nav.getCurrentService()
+		info = service and service.info()
+		print('[YouTubePlayer] Error of the player:', info and info.getInfoString(iServiceInformation.sUser + 12))
+		self.playFallback()
+
 	def __videoStart(self):
 		self.__serviceStart()
 		self.setPlaying()
@@ -301,6 +359,8 @@ class YouTubePlayer(MoviePlayer):
 	def setPlaying(self):
 		if self.next_url:
 			return  # an event of the service which is replaced now
+		if not self.playing:
+			print('[YouTubePlayer] The video plays')
 		self.playing = True
 		self.playingTimer.stop()
 		if self.next_position:
@@ -337,7 +397,7 @@ class YouTubePlayer(MoviePlayer):
 		self.cur_service = service
 		self.playing = False
 		self.playingTimer.start(1000, False)
-		print('[YouTubePlayer] Play:', url)
+		print('[YouTubePlayer] Play with %d:' % service.type, url)
 		self.session.nav.playService(service)
 
 	def audioSelection(self):
@@ -439,6 +499,7 @@ class YouTubePlayer(MoviePlayer):
 	def doEofInternal(self, playing):
 		if self.playFallback():
 			return
+		print('[YouTubePlayer] End of the video at %d s' % (self.getPosition() // 90000))
 		action = config.plugins.YouTube.onMovieEof.value
 		if not self.playing:
 			if self.seekPosition:  # keep the position for the next try
@@ -712,6 +773,7 @@ class YouTubeMain(Screen):
 		# Import after config initialization
 		from .YouTubeVideoUrl import YouTubeVideoUrl
 		self.ytdl = YouTubeVideoUrl()
+		log_start()
 		self.createAuth()
 		self.createMainList()
 
@@ -1139,7 +1201,7 @@ class YouTubeMain(Screen):
 			if self.yts[0]['list'] == 'playVideo':
 				service = eServiceReference(service_type(video_url), 0, video_url)
 				service.setName(current[3])
-				print('[YouTube] Play:', video_url)
+				print('[YouTube] Play with %d:' % service.type, video_url)
 				self.session.openWithCallback(self.playCallback,
 					YouTubePlayer, service=service, current=current,
 					fallback_urls=self.ytdl.fallback_urls, audio_tracks=self.ytdl.audio_tracks)
@@ -1997,6 +2059,8 @@ class YouTubeSetup(ConfigListScreen, Screen):
 			self.list.append((_('Media player:'),
 				config.plugins.YouTube.player,
 				_('Specify the player which will be used for YouTube media playback.')))
+		self.list.append((_('Debug log:'), config.plugins.YouTube.logTarget,
+			_('Where the plugin writes its messages, e.g. for an error report.\nKeys and your IP address are masked. A file over 2 MB is renamed to <file>.1.')))
 		self['config'].list = self.list
 
 	def cancel(self):
@@ -2066,7 +2130,7 @@ class YouTubeSetup(ConfigListScreen, Screen):
 			url, user_code = self.oauth.get_user_code()
 			if user_code:
 				msg = _('Go to %s\nand enter the code %s') % (url, user_code)
-				print('[YouTube] ', msg)
+				print('[YouTube] Wait until the user has entered the login code')
 				self.mbox = self.session.openWithCallback(self.mboxClosed,
 						MessageBox, msg, MessageBox.TYPE_INFO)
 				self.splitTimer.start(self.oauth.retry_interval * 1000, True)

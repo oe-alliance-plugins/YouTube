@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Youtube\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 15:56+0100\n"
+"POT-Creation-Date: 2026-12-22 16:27+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Warder <ciksa@seznam.cz>\n"
 "Language-Team: \n"
@@ -87,6 +87,9 @@ msgstr "Formát výsledného videa. MKV a MP4 přehraje počítač, televize i t
 
 msgid "Created date"
 msgstr "Datum vytvoření"
+
+msgid "Debug log:"
+msgstr ""
 
 msgid "Default"
 msgstr "Výchozí"
@@ -485,6 +488,10 @@ msgstr ""
 msgid "Title"
 msgstr "Nadpis"
 
+#, python-format
+msgid "To file %s"
+msgstr ""
+
 #, fuzzy
 msgid ""
 "To log in, open the Google home page in a web browser and enter the code!\n"
@@ -501,6 +508,9 @@ msgstr ""
 "Chcete-li sloučit stažené soubory FFmpeg bude nainstalován.\n"
 "FFmpeg může trvat hodně místa!\n"
 "Chcete pokračovat?"
+
+msgid "To the enigma2 log"
+msgstr ""
 
 msgid "Top rated"
 msgstr "Nejlépe hodnocené"
@@ -567,6 +577,11 @@ msgstr "Při zastavení přehrávání:"
 
 msgid "When video ends:"
 msgstr "Když video skončí:"
+
+msgid ""
+"Where the plugin writes its messages, e.g. for an error report.\n"
+"Keys and your IP address are masked. A file over 2 MB is renamed to <file>.1."
+msgstr ""
 
 msgid ""
 "Which audio track to play when a video has several.\n"

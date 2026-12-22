@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: YouTube-plus-minitv-git1172-r0.0-Mod-Petry\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 15:56+0100\n"
+"POT-Creation-Date: 2026-12-22 16:27+0100\n"
 "PO-Revision-Date: 2023-12-08 17:23+0100\n"
 "Last-Translator: Dario Croci <spaeleus@croci.org>\n"
 "Language-Team: Dario Croci <spaeleus@croci.org>\n"
@@ -91,6 +91,9 @@ msgstr "Contenitore del file video unito. MKV e MP4 si riproducono su PC, TV e t
 
 msgid "Created date"
 msgstr "Data creazione"
+
+msgid "Debug log:"
+msgstr ""
 
 msgid "Default"
 msgstr "Predefinito"
@@ -487,6 +490,10 @@ msgstr ""
 msgid "Title"
 msgstr "Titolo"
 
+#, python-format
+msgid "To file %s"
+msgstr ""
+
 #, fuzzy
 msgid ""
 "To log in, open the Google home page in a web browser and enter the code!\n"
@@ -503,6 +510,9 @@ msgstr ""
 "Per unire i file scaricati è necessario installare FFmpeg.\n"
 "FFmpeg può richiedere molto spazio.\n"
 "Procedere con l'installazione?"
+
+msgid "To the enigma2 log"
+msgstr ""
 
 msgid "Top rated"
 msgstr "Più votati"
@@ -569,6 +579,11 @@ msgstr "Su arresto riproduzione:"
 
 msgid "When video ends:"
 msgstr "Su termine video:"
+
+msgid ""
+"Where the plugin writes its messages, e.g. for an error report.\n"
+"Keys and your IP address are masked. A file over 2 MB is renamed to <file>.1."
+msgstr ""
 
 msgid ""
 "Which audio track to play when a video has several.\n"

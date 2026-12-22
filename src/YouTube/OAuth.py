@@ -9,6 +9,8 @@ from .compat import compat_HTTPError
 from .compat import compat_urlencode
 from .compat import compat_urlopen
 from .compat import compat_Request
+from .YouTubeLog import add_secret
+from .YouTubeLog import log as print
 
 
 def get_key(x):
@@ -62,6 +64,9 @@ if path.exists('/etc/enigma2/YouTube.key'):  # pragma: no cover
 		CLIENT_SECRET = _keys.get('CLIENT_SECRET', CLIENT_SECRET)
 	except Exception as e:
 		print('[OAuth] Error in read YouTube.key', e)
+
+for _key in (API_KEY, CLIENT_ID, CLIENT_SECRET):
+	add_secret(_key)
 
 
 class OAuth(object):

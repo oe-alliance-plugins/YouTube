@@ -13,6 +13,7 @@ from Screens.Screen import Screen
 from Tools.Downloader import downloadWithProgress
 
 from . import _, screenwidth, svg_skin
+from .YouTubeLog import log as print
 
 
 # not allowed in file names on FAT and NTFS

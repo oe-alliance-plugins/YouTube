@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Youtube\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 15:56+0100\n"
+"POT-Creation-Date: 2026-12-22 16:27+0100\n"
 "PO-Revision-Date: 2018-11-22 19:43+0100\n"
 "Last-Translator: VillaK <soporte@open-plus.es>\n"
 "Language-Team: OpenPlus <open-plus.es>\n"
@@ -88,6 +88,9 @@ msgstr "Contenedor del archivo de vídeo combinado. MKV y MP4 se reproducen en P
 
 msgid "Created date"
 msgstr "Fecha de creación"
+
+msgid "Debug log:"
+msgstr ""
 
 msgid "Default"
 msgstr ""
@@ -483,6 +486,10 @@ msgstr ""
 msgid "Title"
 msgstr "Título"
 
+#, python-format
+msgid "To file %s"
+msgstr ""
+
 #, fuzzy
 msgid ""
 "To log in, open the Google home page in a web browser and enter the code!\n"
@@ -499,6 +506,9 @@ msgstr ""
 "Para combinar los archivos descargados se instalará FFmpeg.\n"
 "FFmpeg puede tomar mucho espacio!\n"
 "¿Quieres continuar?"
+
+msgid "To the enigma2 log"
+msgstr ""
 
 msgid "Top rated"
 msgstr "Mejor valorados"
@@ -565,6 +575,11 @@ msgstr "Cuando pare el vídeo:"
 
 msgid "When video ends:"
 msgstr "Cuando termine el vídeo:"
+
+msgid ""
+"Where the plugin writes its messages, e.g. for an error report.\n"
+"Keys and your IP address are masked. A file over 2 MB is renamed to <file>.1."
+msgstr ""
 
 msgid ""
 "Which audio track to play when a video has several.\n"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: enigma2.plugins.mytube\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 15:56+0100\n"
+"POT-Creation-Date: 2026-12-22 16:27+0100\n"
 "PO-Revision-Date: 2018-11-18 12:37+0200\n"
 "Last-Translator: rimas\n"
 "Language-Team: \n"
@@ -88,6 +88,9 @@ msgstr "Ühendatud videofaili konteiner. MKV ja MP4 mängivad arvutis, teleris j
 
 msgid "Created date"
 msgstr "Loodud"
+
+msgid "Debug log:"
+msgstr ""
 
 msgid "Default"
 msgstr ""
@@ -483,6 +486,10 @@ msgstr ""
 msgid "Title"
 msgstr "Nimi"
 
+#, python-format
+msgid "To file %s"
+msgstr ""
+
 #, fuzzy
 msgid ""
 "To log in, open the Google home page in a web browser and enter the code!\n"
@@ -499,6 +506,9 @@ msgstr ""
 "Allalaaditud DASH video ja helifailide liitmiseks on vajalik FFmpeg.\n"
 "FFmpeg võib võtta palju ruumi!\n"
 "Kas soovid jätkata?"
+
+msgid "To the enigma2 log"
+msgstr ""
 
 msgid "Top rated"
 msgstr "Kõrgeima hinnanguga"
@@ -565,6 +575,11 @@ msgstr "Taasesituse lõppedes:"
 
 msgid "When video ends:"
 msgstr "Video lõppedes:"
+
+msgid ""
+"Where the plugin writes its messages, e.g. for an error report.\n"
+"Keys and your IP address are masked. A file over 2 MB is renamed to <file>.1."
+msgstr ""
 
 msgid ""
 "Which audio track to play when a video has several.\n"

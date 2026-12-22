@@ -10,6 +10,8 @@ import os
 import sys
 from json import dump, load
 
+from .YouTubeLog import log as print
+
 
 FAVORITES_FILE = '/etc/enigma2/YouTubeFavorites.json'
 ID_LENGTH = 24  # UC or UU and 22 characters

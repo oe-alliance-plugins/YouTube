@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: enigma2.plugins.mytube\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 15:56+0100\n"
+"POT-Creation-Date: 2026-12-22 16:27+0100\n"
 "PO-Revision-Date: 2018-04-13 10:46+0300\n"
 "Last-Translator: Мартин Петков <marto74bg@yahoo.co.uk>\n"
 "Language-Team: Bulgarian\n"
@@ -88,6 +88,9 @@ msgstr "Контейнер на обединения видеофайл. MKV и 
 
 msgid "Created date"
 msgstr "Дата на създаване"
+
+msgid "Debug log:"
+msgstr ""
 
 msgid "Default"
 msgstr ""
@@ -481,6 +484,10 @@ msgstr ""
 msgid "Title"
 msgstr "Име"
 
+#, python-format
+msgid "To file %s"
+msgstr ""
+
 #, fuzzy
 msgid ""
 "To log in, open the Google home page in a web browser and enter the code!\n"
@@ -493,6 +500,9 @@ msgid ""
 "To merge downloaded files FFmpeg will be installed.\n"
 "FFmpeg can take a lot of space!\n"
 "Do you want to continue?"
+msgstr ""
+
+msgid "To the enigma2 log"
 msgstr ""
 
 msgid "Top rated"
@@ -560,6 +570,11 @@ msgstr "Когато възпроизвеждането е спряно:"
 
 msgid "When video ends:"
 msgstr "Когато видеото завърши:"
+
+msgid ""
+"Where the plugin writes its messages, e.g. for an error report.\n"
+"Keys and your IP address are masked. A file over 2 MB is renamed to <file>.1."
+msgstr ""
 
 msgid ""
 "Which audio track to play when a video has several.\n"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tuxbox-enigma 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 15:56+0100\n"
+"POT-Creation-Date: 2026-12-22 16:27+0100\n"
 "PO-Revision-Date: 2015-06-25 00:44+0300\n"
 "Last-Translator: Tapat <taapat@gmail.com>\n"
 "Language-Team: Taapat <taapat@gmail.com>\n"
@@ -88,6 +88,9 @@ msgstr "Apvienotā video faila konteiners. MKV un MP4 var atskaņot datorā, tel
 
 msgid "Created date"
 msgstr "Izveidošanas datuma"
+
+msgid "Debug log:"
+msgstr ""
 
 msgid "Default"
 msgstr "Noklusētais"
@@ -486,6 +489,10 @@ msgstr ""
 msgid "Title"
 msgstr "Nosaukuma"
 
+#, python-format
+msgid "To file %s"
+msgstr ""
+
 #, fuzzy
 msgid ""
 "To log in, open the Google home page in a web browser and enter the code!\n"
@@ -502,6 +509,9 @@ msgstr ""
 "Tiks uzstādīts FFmpeg lai apvienotu lejupielādētos failus.\n"
 "FFmpeg aizņem ļoti daudz vietas!\n"
 "Vai vēlaties turpināt?"
+
+msgid "To the enigma2 log"
+msgstr ""
 
 msgid "Top rated"
 msgstr "Novērtētākie"
@@ -568,6 +578,11 @@ msgstr "Kad apstādina atskaņošanu:"
 
 msgid "When video ends:"
 msgstr "Kad video beidzas:"
+
+msgid ""
+"Where the plugin writes its messages, e.g. for an error report.\n"
+"Keys and your IP address are masked. A file over 2 MB is renamed to <file>.1."
+msgstr ""
 
 msgid ""
 "Which audio track to play when a video has several.\n"

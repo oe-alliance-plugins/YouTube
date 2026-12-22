@@ -11,6 +11,7 @@ from json import loads
 
 from .compat import compat_urlencode
 from .compat import compat_urlopen
+from .YouTubeLog import log as print
 
 
 API_URL = 'https://sponsor.ajay.app/api/skipSegments/%s?%s'
