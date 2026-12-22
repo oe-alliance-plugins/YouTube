@@ -43,6 +43,7 @@ class Reference:
 
 class Session:
 	""" Session, navigation, service and its seek interface in one """
+
 	def __init__(self):
 		self.nav = self
 		self.played = []
