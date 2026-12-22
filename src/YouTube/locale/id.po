@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Youtube\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 14:12+0100\n"
+"POT-Creation-Date: 2026-12-22 15:56+0100\n"
 "PO-Revision-Date: 2021-03-16 17:56+0100\n"
 "Last-Translator: LinuxSTV\n"
 "Language-Team: \n"
@@ -255,6 +255,9 @@ msgstr "Ok"
 
 msgid "Open"
 msgstr "Buka"
+
+msgid "Open Audio options"
+msgstr ""
 
 msgid "Order in which search results will be displayed."
 msgstr "Urutan dimana hasil pencarian akan ditampilkan."

@@ -24,6 +24,8 @@ Search and watch YouTube videos and manage your YouTube account - all on your En
 - The next lower quality when a video does not start
 - Audio track of the original language or of the search language, never the
   "stable volume" (DRC) copy when a normal one exists
+- Other languages of a video with the AUDIO key during playback (DASH with
+  exteplayer3), at the same position
 - Media player chosen automatically (exteplayer3 through ServiceApp for DASH,
   else the image's player), or set by hand
 - Resume from the last position, play next / previous, repeat

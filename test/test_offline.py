@@ -152,6 +152,16 @@ def test_audio_search_language(ytdl, audio_language):
 	assert ytdl._extract_dash_audio_format(MULTI_TRACK, None) == 'https://x/?itag=140&xtags=acont%3Doriginal%3Alang%3Den'
 
 
+def test_audio_tracks(ytdl, audio_language):
+	""" Every language once, the original first, without the DRC copy """
+	audio_language('de')
+	tracks = ytdl._extract_audio_tracks(MULTI_TRACK, None)
+	assert [name for name, url in tracks] == ['English (original)', 'German', 'German descriptive']
+	assert 'drc' not in tracks[0][1]
+	assert ytdl._extract_audio_tracks(SINGLE_TRACK, None) == []
+	assert ytdl._extract_audio_tracks(MULTI_TRACK[1:3], None) == []
+
+
 def test_hls_audio_group(ytdl, audio_language):
 	manifest = '\n'.join((
 		'#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="a",NAME="English (original)",LANGUAGE="en",URI="https://x/en/acont=original/x"',

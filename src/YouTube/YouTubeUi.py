@@ -232,7 +232,7 @@ except (NameError, TypeError):
 
 
 class YouTubePlayer(MoviePlayer):
-	def __init__(self, session, service, current, fallback_urls=()):
+	def __init__(self, session, service, current, fallback_urls=(), audio_tracks=()):
 		MoviePlayer.__init__(self, session, service)
 		self.skinName = ['YouTubeMoviePlayer', 'MoviePlayer']
 		self.current = current
@@ -246,6 +246,7 @@ class YouTubePlayer(MoviePlayer):
 		self.started = False
 		self.is_live = current[5] == _('Live broadcast')
 		self.fallback_urls = list(fallback_urls)  # tried when the video does not start
+		self.audio_tracks = audio_tracks
 		self.next_url = None
 		self.next_position = 0
 		self.playing = False  # True when the picture is there or the position moves
@@ -338,6 +339,30 @@ class YouTubePlayer(MoviePlayer):
 		self.playingTimer.start(1000, False)
 		print('[YouTubePlayer] Play:', url)
 		self.session.nav.playService(service)
+
+	def audioSelection(self):
+		""" The languages of the video; the player gets one of them only, so
+		it starts again at the same position with the other one. This needs a
+		player which can seek in DASH. """
+		if not self.audio_tracks or self.service_type != 5002 or SUBURI not in self.current[6]:
+			MoviePlayer.audioSelection(self)
+			return
+		playing = self.current[6].split(SUBURI, 1)[1]
+		urls = [url for _name, url in self.audio_tracks]
+		clist = self.audio_tracks + [(_('Open Audio options'), None)]
+		self.session.openWithCallback(self.audioSelected, ChoiceBox, title=_('Audio track:'),
+			list=clist, selection=urls.index(playing) if playing in urls else 0)
+
+	def audioSelected(self, answer):
+		if not answer:
+			return
+		video_url, playing = self.current[6].split(SUBURI, 1)
+		if not answer[1]:
+			MoviePlayer.audioSelection(self)
+		elif answer[1] != playing:
+			self.next_position = self.getPosition()
+			self.fallback_urls = [self.current[6]]  # back to it when the other one fails
+			self.playUrl(video_url + SUBURI + answer[1])
 
 	def loadSkipSegments(self):
 		from .SponsorBlock import get_segments
@@ -1117,7 +1142,7 @@ class YouTubeMain(Screen):
 				print('[YouTube] Play:', video_url)
 				self.session.openWithCallback(self.playCallback,
 					YouTubePlayer, service=service, current=current,
-					fallback_urls=self.ytdl.fallback_urls)
+					fallback_urls=self.ytdl.fallback_urls, audio_tracks=self.ytdl.audio_tracks)
 			else:
 				self.videoDownload(video_url, current)
 				self.yts.pop(0)

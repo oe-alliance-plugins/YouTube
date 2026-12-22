@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: enigma2.plugins.mytube\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 14:12+0100\n"
+"POT-Creation-Date: 2026-12-22 15:56+0100\n"
 "PO-Revision-Date: 2015-07-25 18:37+0100\n"
 "Last-Translator: Tapat <taapat@gmail.com>\n"
 "Language-Team: Taapat <taapat@gmail.com>\n"
@@ -254,6 +254,9 @@ msgstr "OK"
 
 msgid "Open"
 msgstr "Открыть"
+
+msgid "Open Audio options"
+msgstr ""
 
 msgid "Order in which search results will be displayed."
 msgstr "Порядок, в котором будут отображаться результаты поиска."

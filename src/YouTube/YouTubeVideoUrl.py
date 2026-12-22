@@ -79,6 +79,7 @@ class YouTubeVideoUrl():
 		self._player_id = (None, 0)  # (id, time it was read)
 		self._visitor_id = None
 		self.fallback_urls = []  # lower qualities of the last video, the best first
+		self.audio_tracks = []  # its languages: (name, audio url), only when there are several
 		# (n parameter, decrypted n or None): a failure is kept too, all
 		# formats of a video have the same n
 		self.nsig_cache = (None, None)
@@ -555,6 +556,28 @@ class YouTubeVideoUrl():
 				return url
 		return ''
 
+	def _extract_audio_tracks(self, streaming_formats, player_id):
+		""" (name, url) of the DASH audio languages, the original first; the
+		best format of each, so never a volume levelled (DRC) copy """
+		tracks = []
+		done = []
+		for fmt in self._sort_formats(DASH_AUDIO_FORMATS, streaming_formats, ''):
+			track = fmt.get('audioTrack') or {}
+			if not track.get('id') or track['id'] in done:
+				continue
+			try:
+				url = self._extract_url(fmt, player_id)
+			except Exception as ex:
+				print('[YouTubeVideoUrl] Audio track %s failed: %s' % (track['id'], ex))
+				continue
+			if url:
+				done.append(track['id'])
+				name = track.get('displayName') or track['id']
+				if not isinstance(name, str):
+					name = name.encode('utf-8')  # python 2
+				tracks.append((name, str(url)))
+		return tracks if len(tracks) > 1 else []
+
 	def _extract_signature_timestamp(self):
 		sts = None
 		player_id = self._extract_player_info()
@@ -732,6 +755,7 @@ class YouTubeVideoUrl():
 		)
 		url = ''
 		self.fallback_urls = []
+		self.audio_tracks = []
 		lang = config.plugins.YouTube.searchLanguage.value
 
 		if config.plugins.YouTube.useDashMP4.value:
@@ -799,6 +823,8 @@ class YouTubeVideoUrl():
 		if not is_live:
 			streaming_formats.extend(streaming_data.get('adaptiveFormats', []))
 			url = self._extract_fmt_video_format(streaming_formats, player_id)
+			if SUBURI in url:
+				self.audio_tracks = self._extract_audio_tracks(streaming_formats, player_id)
 
 		if not url:
 			print('[YouTubeVideoUrl] Try manifest url')

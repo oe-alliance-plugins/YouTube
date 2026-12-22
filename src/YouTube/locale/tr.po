@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: YouTube / enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 14:12+0100\n"
+"POT-Creation-Date: 2026-12-22 15:56+0100\n"
 "PO-Revision-Date: 2020-06-12 23:54+0300\n"
 "Last-Translator: audi06_19 <info@dreamosat-forum.com>\n"
 "Language-Team: Turkish\n"
@@ -260,6 +260,9 @@ msgstr "Tamam"
 
 msgid "Open"
 msgstr "Aç"
+
+msgid "Open Audio options"
+msgstr ""
 
 msgid "Order in which search results will be displayed."
 msgstr "Arama sonuçlarının görüntüleneceği sıra."

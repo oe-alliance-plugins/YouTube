@@ -75,9 +75,13 @@ class MoviePlayer:
 		self.session = session
 		self.onClose = []
 		self.closed = None
+		self.receiver_audio = 0
 
 	def close(self, answer):
 		self.closed = answer[1]
+
+	def audioSelection(self):
+		self.receiver_audio += 1
 
 
 class Value:
@@ -171,3 +175,57 @@ def test_resume_waits_for_the_picture(player):
 	assert p.session.seeks == [60 * SECOND]
 	p.messageBoxCallback(True)  # now it plays
 	assert p.session.seeks == [60 * SECOND] * 2
+
+
+TRACKS = [('English', 'en'), ('Deutsch', 'de')]
+
+
+def test_audio_track(player):
+	p = player('video' + SUBURI + 'en', fallback_urls=['720'], audio_tracks=TRACKS)
+	p.event(Events.evVideoSizeChanged)
+	p.session.position = [0, 60 * SECOND]
+	p.audioSelection()
+	callback, dialog = p.session.dialog
+	assert dialog['selection'] == 0
+	assert [entry[1] for entry in dialog['list']] == ['en', 'de', None]
+	callback(dialog['list'][1])
+	p.event(Events.evVideoSizeChanged)  # late event of the old service
+	assert p.session.seeks == []
+	p.restartTimer.fire()
+	assert p.session.played == ['video' + SUBURI + 'de']
+	p.event(Events.evVideoSizeChanged)
+	p.event(Events.evVideoSizeChanged)
+	assert p.session.seeks == [60 * SECOND]
+	p.audioSelection()
+	assert p.session.dialog[1]['selection'] == 1
+
+
+def test_failing_audio_track(player):
+	""" Back to the old one, at the old position """
+	p = player('video' + SUBURI + 'en', audio_tracks=TRACKS)
+	p.event(Events.evVideoSizeChanged)
+	p.session.position = [0, 60 * SECOND]
+	p.audioSelected(TRACKS[1])
+	p.restartTimer.fire()
+	p.event(ERROR)
+	p.restartTimer.fire()
+	assert p.session.played == ['video' + SUBURI + 'de', 'video' + SUBURI + 'en']
+	p.event(Events.evVideoSizeChanged)
+	assert p.session.seeks == [60 * SECOND]
+
+
+def test_audio_track_not_changed(player):
+	p = player('video' + SUBURI + 'en', audio_tracks=TRACKS)
+	p.audioSelected(None)
+	p.audioSelected(TRACKS[0])
+	assert not p.restartTimer.active
+	p.audioSelected(('Open Audio options', None))
+	assert p.receiver_audio == 1
+
+
+@pytest.mark.parametrize('url,tracks', (('video', TRACKS), ('video' + SUBURI + 'en', [])))
+def test_audio_of_the_receiver(player, url, tracks):
+	p = player(url, audio_tracks=tracks)
+	p.audioSelection()
+	assert p.receiver_audio == 1
+	assert p.session.dialog is None
