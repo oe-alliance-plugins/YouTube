@@ -3,15 +3,15 @@ msgstr ""
 "Project-Id-Version: YouTube\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-22 16:53+0100\n"
-"PO-Revision-Date: 2022-04-13 19:10+0300\n"
+"PO-Revision-Date: 2026-12-30 09:41+0200\n"
 "Last-Translator: Orlandox\n"
 "Language-Team: Samzam <http://www.world-of-satellite.com>, Orlandox\n"
 "Language: fi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.0\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.10\n"
 
 #, python-format
 msgid "  (%d-%d of %d)"
@@ -29,7 +29,7 @@ msgstr "%.1fMB"
 
 #, python-format
 msgid "%s audio"
-msgstr ""
+msgstr "%s-ääni"
 
 msgid "Active video downloads"
 msgstr "Aktiivisia videolatauksia"
@@ -38,16 +38,16 @@ msgid "Add channel to favorites"
 msgstr "Lisää kanava suosikkeihin"
 
 msgid "Add live stream to bouquet"
-msgstr ""
+msgstr "Lisää suora lähetys bouquet-listaan"
 
 msgid "Added to favorites!"
 msgstr "Lisätty suosikkeihin!"
 
 msgid "Added to the YouTube bouquet!"
-msgstr ""
+msgstr "Lisätty YouTube bouquet-listaan!"
 
 msgid "Age gate content player response not found!"
-msgstr ""
+msgstr "Ikärajoitetun sisällön soitinvastausta ei löytynyt!"
 
 msgid "All"
 msgstr "Kaikki"
@@ -59,10 +59,10 @@ msgid "Ask user"
 msgstr "Kysy käyttäjältä"
 
 msgid "Audio track:"
-msgstr ""
+msgstr "Ääniraita:"
 
 msgid "Automatic"
-msgstr ""
+msgstr "Automaattinen"
 
 msgid "By activity"
 msgstr "Aktiivisuuden mukaan"
@@ -74,7 +74,7 @@ msgid "Cancel"
 msgstr "Peruuta"
 
 msgid "Channel "
-msgstr ""
+msgstr "Kanava "
 
 msgid "Choose what you want to do"
 msgstr "Valitse mitä haluat tehdä"
@@ -89,7 +89,7 @@ msgid "Created date"
 msgstr "Luontipäivä"
 
 msgid "Debug log:"
-msgstr ""
+msgstr "Vianmääritysloki:"
 
 msgid "Default"
 msgstr "Oletus"
@@ -109,11 +109,9 @@ msgstr "Lataa video"
 msgid "Downloading"
 msgstr "Ladataan"
 
-#, fuzzy
 msgid "Downloading feed entries. Please wait..."
-msgstr "Ladataan syötteitä. Odota..."
+msgstr "Ladataan syötteen kohteita. Odota..."
 
-#, fuzzy
 msgid "Downloading search results. Please wait..."
 msgstr "Ladataan hakutuloksia. Odota..."
 
@@ -132,7 +130,6 @@ msgstr "Poistu"
 msgid "Exteplayer"
 msgstr "Exteplayer"
 
-#, fuzzy
 msgid "Extracting video url. Please wait..."
 msgstr "Haetaan videon url-osoitetta. Odota..."
 
@@ -146,13 +143,13 @@ msgstr ""
 msgid "Favorite channels"
 msgstr "Suosikkikanavat"
 
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "Go to %s\n"
 "and enter the code %s"
 msgstr ""
-"Mene %s\n"
-"Ja syötä koodi %s"
+"Siirry osoitteeseen %s\n"
+"ja syötä koodi %s"
 
 msgid "Gstplayer"
 msgstr "Gstplayer"
@@ -160,13 +157,12 @@ msgstr "Gstplayer"
 msgid "HD videos"
 msgstr "HD videot"
 
-#, fuzzy
 msgid ""
 "How many search results will be returned.\n"
 "A higher value needs more time to download the thumbnails."
 msgstr ""
 "Kuinka monta hakutulosta noudetaan.\n"
-"Mitä suurempi luku sitä pidempi aika tarvitaan esikatselukuvien lataukseen."
+"Suurempi arvo vaatii enemmän aikaa esikatselukuvien lataamiseen."
 
 msgid "How many searches are kept in the history."
 msgstr "Kuinka monta hakua historiassa säilytetään."
@@ -184,6 +180,8 @@ msgid ""
 "Jump over sponsor, self promotion and subscribe reminder parts of a video, as marked by the SponsorBlock community (sponsor.ajay.app).\n"
 "Only the first characters of a hash of the video id are sent there."
 msgstr ""
+"Ohita videon sponsori-, mainos- ja tilausmuistutusosiot SponsorBlock-yhteisön merkintöjen mukaisesti (sponsor.ajay.app).\n"
+"Palveluun lähetetään vain videon tunnisteen tiivisteen ensimmäiset merkit."
 
 msgid "Keyboard"
 msgstr "Näppäimistö"
@@ -197,13 +195,12 @@ msgstr "Tykätty!"
 msgid "Live broadcast"
 msgstr "Suora lähetys"
 
-#, fuzzy
 msgid ""
 "Log in to your YouTube account when the plugin starts.\n"
 "This needs to be approved on the Google home page!"
 msgstr ""
-"Kirjaudu sisään YouTube tililläsi kun plugin käynnistyy.\n"
-"Tämä vaatii hyväksynnän Googlen kotisivuilta!"
+"Kirjaudu YouTube-tilillesi, kun lisäosa käynnistyy.\n"
+"Tämä vaatii hyväksynnän Googlen kotisivulla!"
 
 msgid "Login on startup:"
 msgstr "Kirjaudu käynnistettäessä:"
@@ -232,9 +229,8 @@ msgstr "Elokuvat"
 msgid "My feeds"
 msgstr "Minun syötteet"
 
-#, fuzzy
 msgid "My subscriptions"
-msgstr "Minun tilaamat"
+msgstr "Omat tilaukset"
 
 #, python-format
 msgid "Next %s entry"
@@ -246,7 +242,7 @@ msgid "No"
 msgstr "Ei"
 
 msgid "No supported formats found in video info!"
-msgstr ""
+msgstr "Videon tiedoista ei löytynyt tuettuja formaatteja!"
 
 msgid "No, but play video again"
 msgstr "Ei, mutta toista video uudestaan"
@@ -258,17 +254,16 @@ msgid "Open"
 msgstr "Avaa"
 
 msgid "Open Audio options"
-msgstr ""
+msgstr "Avaa ääniasetukset"
 
 msgid "Order in which search results will be displayed."
 msgstr "Järjestys jossa hakutulokset näytetään."
 
-#, fuzzy
 msgid "Order in which subscriptions will be displayed."
-msgstr "Järjestys jossa tilausteni hakutulokset näytetään."
+msgstr "Järjestys, jossa tilaukset näytetään."
 
 msgid "Original"
-msgstr ""
+msgstr "Alkuperäinen"
 
 msgid "Play next"
 msgstr "Toista seuraava"
@@ -286,7 +281,7 @@ msgid "Play video again"
 msgstr "Toista video uudestaan"
 
 msgid "Player response not found!"
-msgstr ""
+msgstr "Soitinvastausta ei löytynyt!"
 
 msgid "Playlists"
 msgstr "Toistolista"
@@ -340,10 +335,10 @@ msgid "Resume playback from the previous position?"
 msgstr "Jatka toistoa edellisestä positiosta?"
 
 msgid "Return search results for the specified country."
-msgstr "Hae tietystä maasta."
+msgstr "Palauta hakutulokset määritetylle maalle."
 
 msgid "Return search results that are most relevant to the specified language."
-msgstr "Hae tietyllä kielellä."
+msgstr "Palauta hakutulokset, jotka vastaavat parhaiten määritettyä kieltä."
 
 msgid "Return to list"
 msgstr "Palaa listaan"
@@ -351,9 +346,8 @@ msgstr "Palaa listaan"
 msgid "Save search result:"
 msgstr "Tallenna hakutulos:"
 
-#, fuzzy
 msgid "Save your search in the history when the search is completed."
-msgstr "Tallenna hakusi hakuhistoriaan, kun haku on valmis."
+msgstr "Tallenna haku historiaan, kun haku on valmis."
 
 msgid "Search"
 msgstr "Hae"
@@ -367,9 +361,8 @@ msgstr "Hae samankaltaisia"
 msgid "Search history size:"
 msgstr "Hakuhistorian koko:"
 
-#, fuzzy
 msgid "Search language"
-msgstr "Hae kielellä:"
+msgstr "Hakukieli"
 
 msgid "Search language:"
 msgstr "Hae kielellä:"
@@ -400,15 +393,14 @@ msgid "Shows"
 msgstr "Show:t"
 
 msgid "Skip sponsor segments:"
-msgstr ""
+msgstr "Ohita sponsoriosiot:"
 
-#, fuzzy
 msgid ""
 "Sorry, the download directory does not exist!\n"
 "Please specify an existing directory in the settings."
 msgstr ""
-"Latauskansiota ei löydy!\n"
-"Määritä asetuksista olemassa oleva kansio."
+"Latauskansiota ei ole olemassa!\n"
+"Määritä asetuksissa olemassa oleva kansio."
 
 #, python-format
 msgid ""
@@ -424,20 +416,18 @@ msgstr "Lajittele hakutulokset:"
 msgid "Sort subscriptions:"
 msgstr "Lajittele seuraamani:"
 
-#, fuzzy
 msgid "Specify the directory where downloaded video files are saved."
-msgstr "Määritä kansio, jonne ladatut videot tallennetaan."
+msgstr "Määritä kansio, johon ladatut videotiedostot tallennetaan."
 
 msgid "Specify the player which will be used for YouTube media playback."
 msgstr "Määritä soitin, jota käytetään YouTube median toistoon."
 
-#, fuzzy
 msgid ""
 "Specify whether you want to use DASH MP4 format streams if available.\n"
 "This requires playing two streams together and may cause problems for some receivers."
 msgstr ""
-"Määritä vai haluatko käyttää DASH MP4 -formaatin striimejä, jos saatavilla.\n"
-"Tämä vaatii kahden striimin toiston yhdessä ja voi aiheuttaa ongelmia joissain vastaanottimissa."
+"Määritä, haluatko käyttää DASH MP4 -muotoisia suoratoistoja, jos niitä on saatavilla.\n"
+"Tämä vaatii kahden virran samanaikaisen toiston ja voi aiheuttaa ongelmia joissakin vastaanottimissa."
 
 msgid "Stop playing this movie?"
 msgstr "Pysäytä tämän videon toisto?"
@@ -445,9 +435,8 @@ msgstr "Pysäytä tämän videon toisto?"
 msgid "Subscribe"
 msgstr "Seuraa"
 
-#, fuzzy
 msgid "Subscribe to this video channel"
-msgstr "Seuraa tätä videokanavaa"
+msgstr "Tilaa tämä videokanava"
 
 msgid "Subscribed!"
 msgstr "Seurattu!"
@@ -459,47 +448,45 @@ msgstr ""
 "Suosikkikanavia ei ole vielä.\n"
 "Lisää kanava video- tai kanavaluettelossa Valikko-painikkeella."
 
-#, fuzzy
 msgid ""
 "There was an error in creating the entry list!\n"
 "Maybe try other feeds..."
 msgstr ""
-"Virhe hakutuloksissa!\n"
-"Kokeile toista syötettä..."
+"Virhe kohdeluettelon luomisessa!\n"
+"Kokeile muita syötteitä..."
 
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "There was an error in extracting the video url:\n"
 "%s\n"
 "Video Id %s"
 msgstr ""
-"Virhe videon url-osoitteessa:\n"
+"Virhe videon url-osoitteen haussa:\n"
 "%s\n"
-"Video Id %s"
+"Videon tunnus %s"
 
 msgid "There was an error!"
 msgstr "Virhe!"
 
 msgid "This live stream is already in the bouquet."
-msgstr ""
+msgstr "Tämä suora lähetys on jo bouquet-listassa."
 
 msgid "This video is only available as a stream and cannot be downloaded."
-msgstr ""
+msgstr "Tämä video on saatavilla vain suoratoistona, eikä sitä voi ladata."
 
 msgid "Title"
 msgstr "Otsikko"
 
 #, python-format
 msgid "To file %s"
-msgstr ""
+msgstr "Tiedostoon %s"
 
-#, fuzzy
 msgid ""
 "To log in, open the Google home page in a web browser and enter the code!\n"
 "Do you have Internet access on another device now, so that we can continue?"
 msgstr ""
-"Vahvistuksen suorittaminen vaatii internetselaimen ja Googlen kotisivun jonne koodi syötetään!\n"
-"Onko sinulla juuri nyt internettiä käytettävissä. Jatketaanko?"
+"Kirjautuaksesi sisään avaa Googlen kotisivu verkkoselaimessa ja syötä koodi!\n"
+"Onko sinulla nyt internetyhteys toisella laitteella, jotta voimme jatkaa?"
 
 msgid ""
 "To merge downloaded files FFmpeg will be installed.\n"
@@ -511,14 +498,13 @@ msgstr ""
 "Haluatko jatkaa?"
 
 msgid "To the enigma2 log"
-msgstr ""
+msgstr "Enigma2-lokiin"
 
 msgid "Top rated"
 msgstr "Suosituimmat"
 
-#, fuzzy
 msgid "Try to exclude all restricted content from the search results."
-msgstr "Hylkää rajoitettu sisältö hakutuloksista."
+msgstr "Yritä sulkea kaikki rajoitettu sisältö pois hakutuloksista."
 
 msgid "Unsubscribe"
 msgstr "Älä seuraa"
@@ -542,7 +528,7 @@ msgid "Video download started!"
 msgstr "Videon lataus alkoi!"
 
 msgid "Video url not found!"
-msgstr ""
+msgstr "Videon url-osoitetta ei löytynyt!"
 
 msgid "Videos and Shorts"
 msgstr "Videot ja Shorts"
@@ -560,21 +546,19 @@ msgid "Watch YouTube videos"
 msgstr "Katso YouTube-videoita"
 
 msgid "Webpage not found!"
-msgstr ""
+msgstr "Verkkosivua ei löytynyt!"
 
 msgid "What do you want to do?"
 msgstr "Mitä haluat tehdä?"
 
-#, fuzzy
 msgid "What to do when playback is stopped in the video player."
-msgstr "Mitä tehdään kun videon toisto pysäytetään."
+msgstr "Mitä tehdään, kun toisto pysäytetään videosoittimessa."
 
 msgid "What to do when the video ends."
 msgstr "Mitä tehdään kun video loppuu."
 
-#, fuzzy
 msgid "When playback stops:"
-msgstr "Kun toisto loppuu:"
+msgstr "Kun toisto pysähtyy:"
 
 msgid "When video ends:"
 msgstr "Kun video loppuu:"
@@ -583,19 +567,22 @@ msgid ""
 "Where the plugin writes its messages, e.g. for an error report.\n"
 "Keys and your IP address are masked. A file over 2 MB is renamed to <file>.1."
 msgstr ""
+"Minne lisäosa kirjoittaa viestinsä esimerkiksi virheraporttia varten.\n"
+"Avaimet ja IP-osoitteesi piilotetaan. Yli 2 Mt:n tiedosto nimetään uudelleen muotoon <tiedosto>.1."
 
 msgid ""
 "Which audio track to play when a video has several.\n"
 "Original is the language the video was made in, search language also takes a dubbed track in that language."
 msgstr ""
+"Mikä ääniraita toistetaan, kun videossa on useita vaihtoehtoja.\n"
+"Alkuperäinen on videon alkuperäiskieli, hakukieli valitsee myös kyseiselle kielelle jälkiäänitetyn raidan."
 
-#, fuzzy
 msgid ""
 "Which maximum resolution is used when playing a video, if available.\n"
 "If you have a slow Internet connection, you can use a lower resolution."
 msgstr ""
-"Mikä on maksimi resoluutio videolle, jos on käytettävissä.\n"
-"Jos sinulla on hidas internetnopeus, voit pienentää resoluutiota."
+"Mikä enimmäisresoluutio valitaan videota toistettaessa, jos se on saatavilla.\n"
+"Jos sinulla on hidas internetyhteys, voit käyttää alhaisempaa resoluutiota."
 
 msgid "Yes"
 msgstr "Kyllä"
@@ -616,14 +603,13 @@ msgstr ""
 "Sinulla on jo pääsy YouTube-sisältöön.\n"
 "Haluatko päivittää kirjautumistietoja?"
 
-#, fuzzy
 msgid ""
 "You have disabled the merge of downloaded files.\n"
 "Installed FFmpeg is no longer necessary.\n"
 "Do you want to remove FFmpeg?"
 msgstr ""
-"Olet estänyt ladatun tiedoston yhdistämisen.\n"
-"Asennettu FFmpeg ei enää ole tarpeellinen.\n"
+"Olet poistanut ladattujen tiedostojen yhdistämisen käytöstä.\n"
+"Asennettu FFmpeg ei ole enää tarpeen.\n"
 "Haluatko poistaa FFmpeg:n?"
 
 msgid "YouTube"
